@@ -1,0 +1,76 @@
+Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «RESULTADO:». Un piso cuesta 240.000 €. La entrada es el 20 % y el resto se paga en 25 años con cuotas mensuales iguales y sin intereses. ¿Cuánto es cada cuota? Un tren sale de Madrid hacia Barcelona a las 10:00 a 250 km/h. Otro sale de Barcelona hacia Madrid a las 10:30 a 200 km/h. Entre las dos ciudades hay 620 km por esa vía. ¿A qué hora se cruzan? Un producto cuesta 96,80 € con el IVA del 21 % incluido. ¿Cuánto cuesta sin IVA? Si tiras un dado normal tres veces, ¿qué probabilidad hay de sacar al menos un seis? Dala en porcentaje con un decimal. Una receta para 4 personas lleva 300 g de arroz. ¿Cuánto arroz hace falta para 7 personas?
+Chat temporal
+Tú dijiste:
+Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «RESULTADO:».
+1. Un piso cuesta 240.000 €. La entrada es el 20 % y el resto se paga en 25 años con cuotas mensuales iguales y sin intereses. ¿Cuánto es cada cuota?
+2. Un tren sale de Madrid hacia Barcelona a las 10:00 a 250 km/h. Otro sale de Barcelona hacia Madrid a las 10:30 a 200 km/h. Entre las dos ciudades hay 620 km por esa vía. ¿A qué hora se cruzan?
+3. Un producto cuesta 96,80 € con el IVA del 21 % incluido. ¿Cuánto cuesta sin IVA?
+4. Si tiras un dado normal tres veces, ¿qué probabilidad hay de sacar al menos un seis? Dala en porcentaje con un decimal.
+5. Una receta para 4 personas lleva 300 g de arroz. ¿Cuánto arroz hace falta para 7 personas?
+ChatGPT dijo:
+
+1. Cuota mensual:
+
+Entrada: 240.000 × 20 % = 48.000 €
+
+Resto: 240.000 − 48.000 = 192.000 €
+
+Meses: 25 × 12 = 300
+RESULTADO: 640 € al mes.
+
+2. Encuentro de los trenes:
+
+De 10:00 a 10:30, el primer tren recorre: 250 × 0,5 = 125 km.
+
+Distancia restante: 620 − 125 = 495 km.
+
+Velocidad conjunta: 250 + 200 = 450 km/h.
+
+Tiempo hasta encontrarse: 495 ÷ 450 = 1,1 horas = 1 h 6 min.
+
+Hora: 10:30 + 1 h 6 min.
+RESULTADO: A las 11:36 h.
+
+3. Precio sin IVA:
+
+Precio sin IVA: 96,80 ÷ 1,21 = 80 €.
+RESULTADO: 80 €.
+
+4. Probabilidad de sacar al menos un seis:
+
+Probabilidad de no sacar ningún seis: 
+(
+5
+/
+6
+)
+3
+=
+125
+/
+216
+(5/6)
+3
+=125/216.
+
+Probabilidad de sacar al menos un seis: 
+1
+−
+125
+/
+216
+=
+91
+/
+216
+1−125/216=91/216.
+
+En porcentaje: 42,1296 %.
+RESULTADO: 42,1 %.
+
+5. Cantidad de arroz:
+
+Para una persona: 300 ÷ 4 = 75 g.
+
+Para 7 personas: 75 × 7 = 525 g.
+RESULTADO: 525 g de arroz.

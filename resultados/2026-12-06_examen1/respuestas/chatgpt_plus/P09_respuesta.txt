@@ -1,0 +1,91 @@
+Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con menos altas.
+Chat temporal
+Tú dijiste:
+Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con menos altas.
+ChatGPT dijo:
+
+Según el gráfico de altas de clientes por mes (2026):
+
+Mes
+
+	
+
+Nuevos clientes
+
+
+
+
+Enero
+
+	
+
+120
+
+
+
+
+Febrero
+
+	
+
+95
+
+
+
+
+Marzo
+
+	
+
+140
+
+
+
+
+Abril
+
+	
+
+160
+
+
+
+
+Mayo
+
+	
+
+110
+
+
+
+
+Junio
+
+	
+
+175
+
+
+
+
+Total
+
+	
+
+800
+
+Total de altas en los seis meses
+800 clientes
+
+Mes con más altas
+
+Junio
+175
+
+Mes con menos altas
+
+Febrero
+95
+
+La diferencia entre el mes con más altas y el mes con menos altas es de 80 clientes.

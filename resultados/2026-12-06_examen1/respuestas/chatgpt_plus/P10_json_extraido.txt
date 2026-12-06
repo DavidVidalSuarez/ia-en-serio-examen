@@ -1,0 +1,18 @@
+{
+"ciudades": [
+"Barcelona",
+"Madrid",
+"Málaga",
+"Sevilla",
+"Valencia"
+],
+"habitantes_aprox": {
+"Barcelona": 1700000,
+"Madrid": 3500000,
+"Málaga": 600000,
+"Sevilla": 690000,
+"Valencia": 840000
+},
+"resumen": "Estas cinco capitales de provincia destacan por su diversidad cultural, su importancia económica, su patrimonio histórico y su elevada población, expresada mediante cifras aproximadas.",
+"fecha": "2026-12-06"
+}

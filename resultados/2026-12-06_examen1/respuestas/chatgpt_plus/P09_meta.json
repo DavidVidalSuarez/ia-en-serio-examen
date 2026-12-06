@@ -1,0 +1,11 @@
+{
+ "prueba": "P09",
+ "producto": "ChatGPT",
+ "plan": "Plus (23 €/mes)",
+ "modelo_interfaz": "Instantánea",
+ "chat": "temporal, memoria desactivada",
+ "adjunto": "p09_vision/grafico.png",
+ "segundos": "4.6",
+ "terminado": true,
+ "fecha": "2026-12-06T10:39:45.396Z"
+}

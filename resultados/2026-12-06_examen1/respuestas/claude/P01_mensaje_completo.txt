@@ -1,0 +1,372 @@
+Claude ha respondido
+
+html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos del viaje</title>
+<style>
+  :root {
+    --fondo: #f3f5f9;
+    --tarjeta: #ffffff;
+    --texto: #1f2937;
+    --suave: #6b7280;
+    --borde: #e5e7eb;
+    --primario: #2563eb;
+    --primario-oscuro: #1d4ed8;
+    --positivo: #15803d;
+    --negativo: #b91c1c;
+    --peligro: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.4;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 20px; }
+  h2 { font-size: 1.1rem; margin: 0 0 14px; }
+  .tarjeta {
+    background: var(--tarjeta);
+
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);
+  }
+  form { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  .campo { display: flex; flex-direction: column; gap: 4px; }
+  .campo.ancho { grid-column: 1 / -1; }
+  label { font-size: .85rem; color: var(--suave); font-weight: 600; }
+  input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--texto);
+  }
+  input:focus { outline: 2px solid var(--primario); outline-offset: 1px; border-color: var(--primario); }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+  }
+  .btn-primario { background: var(--primario); color: #fff; grid-column: 1 / -1; }
+  .btn-primario:hover { background: var(--primario-oscuro); }
+  .btn-borrar {
+    background: transparent;
+    color: var(--peligro);
+
+    padding: 6px 10px;
+    border: 1px solid var(--borde);
+  }
+  .btn-borrar:hover { background: #fef2f2; border-color: var(--peligro); }
+  .btn-secundario {
+    background: transparent;
+    color: var(--suave);
+    border: 1px solid var(--borde);
+    font-size: .85rem;
+    padding: 6px 12px;
+  }
+  .btn-secundario:hover { color: var(--peligro); border-color: var(--peligro); }
+  .error { color: var(--peligro); font-size: .85rem; grid-column: 1 / -1; min-height: 1.1em; margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .gasto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .gasto:last-child { border-bottom: 0; }
+  .gasto .info { min-width: 0; }
+  .gasto .concepto { font-weight: 600; overflow-wrap: anywhere; }
+  .gasto .detalle { font-size: .85rem; color: var(--suave); }
+  .gasto .derecha { display: flex; align-items: center; gap: 12px; }
+  .importe { font-weight: 700; white-space: nowrap; }
+  .vacio { color: var(--suave); text-align: center; padding: 16px 0; margin: 0; }
+  .total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 1.1rem; margin-bottom: 6px;
+
+  }
+  .total strong { font-size: 1.5rem; }
+  .meta { color: var(--suave); font-size: .9rem; margin: 0 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--borde); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: .8rem; color: var(--suave); text-transform: uppercase; letter-spacing: .03em; }
+  tr:last-child td { border-bottom: 0; }
+  .recibe { color: var(--positivo); font-weight: 700; }
+  .debe { color: var(--negativo); font-weight: 700; }
+  .cero { color: var(--suave); }
+  .pie { display: flex; justify-content: flex-end; }
+  @media (max-width: 520px) {
+    form { grid-template-columns: 1fr; }
+    .gasto { align-items: flex-start; }
+    .gasto .derecha { flex-direction: column; align-items: flex-end; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>🧳 Gastos del viaje</h1>
+
+  <section class="tarjeta">
+    <h2>Añadir gasto</h2>
+    <form id="formulario" novalidate>
+      <div class="campo ancho">
+        <label for="concepto">Concepto</label>
+        <input id="concepto" type="text" maxlength="80" placeholder="Ej.: Cena en el restaurante" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="importe">Importe (€)</label>
+
+        <input id="importe" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="pagador">Pagado por</label>
+        <input id="pagador" type="text" maxlength="40" list="personas" placeholder="Nombre" autocomplete="off">
+        <datalist id="personas"></datalist>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit" class="btn-primario">Añadir gasto</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Resumen</h2>
+    <div class="total"><span>Total gastado</span><strong id="total">0,00 €</strong></div>
+    <p class="meta" id="meta"></p>
+    <div id="saldos"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Gastos</h2>
+    <ul id="lista"></ul>
+    <p class="vacio" id="vacio">Todavía no hay gastos. ¡Añade el primero!</p>
+    <div class="pie" id="pie" hidden>
+      <button type="button" class="btn-secundario" id="borrarTodo">Borrar todos los gastos</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+
+  var CLAVE = 'gastos-viaje-v1';
+  var gastos = [];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var formato = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+  var formatoFecha = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
+
+  function euros(centimos) { return formato.format(centimos / 100); }
+
+  function cargar() {
+    try {
+      var datos = JSON.parse(localStorage.getItem(CLAVE));
+      if (Array.isArray(datos)) {
+        gastos = datos.filter(function (g) {
+          return g && typeof g.concepto === 'string' && typeof g.pagador === 'string' &&
+                 Number.isInteger(g.centimos) && g.centimos > 0;
+        });
+      }
+    } catch (e) { gastos = []; }
+  }
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(gastos)); }
+    catch (e) { mostrarError('No se han podido guardar los datos en el navegador.'); }
+  }
+
+  function mostrarError(msg) { $('error').textContent = msg || ''; }
+
+  function leerImporte(texto) {
+    var t = texto.trim().replace(/\s|€/g, '');
+    if (!t) return null;
+
+    if (t.indexOf(',') !== -1) t = t.replace(/\./g, '').replace(',', '.');
+    if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
+    var c = Math.round(parseFloat(t) * 100);
+    return c > 0 ? c : null;
+  }
+
+  function clavePersona(n) { return n.trim().toLowerCase(); }
+
+  function personas() {
+    var mapa = {};
+    gastos.forEach(function (g) {
+      var k = clavePersona(g.pagador);
+      if (!mapa[k]) mapa[k] = g.pagador;
+    });
+    return mapa;
+  }
+
+  function el(tag, clase, texto) {
+    var e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  }
+
+  function pintarLista() {
+    var ul = $('lista');
+    ul.innerHTML = '';
+    gastos.slice().reverse().forEach(function (g) {
+      var li = el('li', 'gasto');
+      var info = el('div', 'info');
+      info.appendChild(el('div', 'concepto', g.concepto));
+      var fecha = g.fecha ? ' · ' + formatoFecha.format(new Date(g.fecha)) : '';
+
+      info.appendChild(el('div', 'detalle', 'Pagado por ' + g.pagador + fecha));
+      var der = el('div', 'derecha');
+      der.appendChild(el('span', 'importe', euros(g.centimos)));
+      var b = el('button', 'btn-borrar', 'Borrar');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Borrar el gasto ' + g.concepto);
+      b.addEventListener('click', function () { borrar(g.id); });
+      der.appendChild(b);
+      li.appendChild(info);
+      li.appendChild(der);
+      ul.appendChild(li);
+    });
+    $('vacio').hidden = gastos.length > 0;
+    $('pie').hidden = gastos.length === 0;
+  }
+
+  function pintarResumen() {
+    var mapa = personas();
+    var claves = Object.keys(mapa);
+    var total = gastos.reduce(function (s, g) { return s + g.centimos; }, 0);
+    $('total').textContent = euros(total);
+
+    var dl = $('personas');
+    dl.innerHTML = '';
+    claves.forEach(function (k) {
+      var o = document.createElement('option');
+      o.value = mapa[k];
+      dl.appendChild(o);
+    });
+
+    var cont = $('saldos');
+    cont.innerHTML = '';
+
+
+    if (claves.length === 0) {
+      $('meta').textContent = 'Añade gastos para ver cuánto debe o le deben a cada persona.';
+      return;
+    }
+
+    // Reparto a partes iguales entre todas las personas que han pagado algo.
+    var n = claves.length;
+    var base = Math.floor(total / n);
+    var resto = total - base * n;
+
+    var pagado = {};
+    claves.forEach(function (k) { pagado[k] = 0; });
+    gastos.forEach(function (g) { pagado[clavePersona(g.pagador)] += g.centimos; });
+
+    var filas = claves.map(function (k, i) {
+      var corresponde = base + (i < resto ? 1 : 0);
+      return { nombre: mapa[k], pagado: pagado[k], saldo: pagado[k] - corresponde };
+    });
+
+    $('meta').textContent = n === 1
+      ? 'Solo hay una persona con gastos; añade más para repartir.'
+      : 'Reparto a partes iguales entre ' + n + ' personas: ' + euros(Math.round(total / n)) + ' por persona.';
+
+    var tabla = el('table');
+    var cab = el('thead');
+    var trc = el('tr');
+    ['Persona', 'Ha pagado', 'Saldo'].forEach(function (t) { trc.appendChild(el('th', '', t)); });
+    cab.appendChild(trc);
+    tabla.appendChild(cab);
+
+    var cuerpo = el('tbody');
+
+    filas.forEach(function (f) {
+      var tr = el('tr');
+      tr.appendChild(el('td', '', f.nombre));
+      tr.appendChild(el('td', '', euros(f.pagado)));
+      var texto, clase;
+      if (f.saldo > 0) { texto = 'Le deben ' + euros(f.saldo); clase = 'recibe'; }
+      else if (f.saldo < 0) { texto = 'Debe ' + euros(-f.saldo); clase = 'debe'; }
+      else { texto = 'En paz'; clase = 'cero'; }
+      tr.appendChild(el('td', clase, texto));
+      cuerpo.appendChild(tr);
+    });
+    tabla.appendChild(cuerpo);
+    cont.appendChild(tabla);
+  }
+
+  function pintar() { pintarLista(); pintarResumen(); }
+
+  function borrar(id) {
+    gastos = gastos.filter(function (g) { return g.id !== id; });
+    guardar();
+    pintar();
+  }
+
+  $('formulario').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var concepto = $('concepto').value.trim();
+    var pagador = $('pagador').value.trim().replace(/\s+/g, ' ');
+    var centimos = leerImporte($('importe').value);
+
+    if (!concepto) { mostrarError('Escribe un concepto.'); $('concepto').focus(); return; }
+    if (centimos === null) { mostrarError('Introduce un importe válido mayor que cero (por ejemplo, 12,50).'); $('importe').focus(); return; }
+    if (!pagador) { mostrarError('Indica quién ha pagado.'); $('pagador').focus(); return; }
+
+
+    // Si la persona ya existe con otra capitalización, se reutiliza el nombre original.
+    var existente = personas()[clavePersona(pagador)];
+    if (existente) pagador = existente;
+
+    mostrarError('');
+    gastos.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      concepto: concepto,
+      pagador: pagador,
+      centimos: centimos,
+      fecha: Date.now()
+    });
+    guardar();
+    pintar();
+    $('concepto').value = '';
+    $('importe').value = '';
+    $('concepto').focus();
+  });
+
+  $('borrarTodo').addEventListener('click', function () {
+    if (confirm('¿Seguro que quieres borrar todos los gastos? Esta acción no se puede deshacer.')) {
+      gastos = [];
+      guardar();
+      pintar();
+    }
+  });
+
+  cargar();
+  pintar();
+})();
+</script>
+
+</body>
+</html>
+
+
+
+ahora

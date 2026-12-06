@@ -1,0 +1,68 @@
+PETICIÓN:
+Has dicho Responde a estas cinco preguntas. Para cada una, da la respuesta final en una línea que empiece por …
+
+Responde a estas cinco preguntas. Para cada una, da la respuesta final en una línea que empiece por «RESPUESTA:».
+
+1. Ana es más alta que Luis. Luis es más alto que Marta. Marta es más alta que Pedro. ¿Quién es el segundo más bajo?
+
+2. Si hoy es miércoles, ¿qué día de la semana será dentro de 100 días?
+
+3. Hay tres cajas: una solo con manzanas, otra solo con naranjas y otra con las dos frutas. Todas las etiquetas están mal puestas. Sacas una fruta de la caja que pone «mezcla» y es una manzana. ¿Qué hay en la caja que pone «naranjas»?
+
+4. ¿Cuántas veces aparece la letra «r» en la palabra «ferrocarril»?
+
+5. Un caracol está en el fondo de un pozo de 10 metros. Cada día sube 3 metros y cada noche resbala 2. ¿Qué día sale del pozo?
+
+RESPUESTA:
+Gemini ha dicho
+
+1. Ordenando de más alto a más bajo: Ana > Luis > Marta > Pedro. El más bajo es Pedro, por lo que el segundo más bajo es Marta.
+RESPUESTA: Marta
+
+2. Una semana tiene 7 días. Al dividir 
+100
+÷
+7
+100÷7, el cociente es 
+14
+14 y el resto es 
+2
+2 (
+14
+×
+7
+=
+98
+14×7=98). Dos días después del miércoles es viernes.
+RESPUESTA: Viernes
+
+3. Como todas las etiquetas son incorrectas, la caja etiquetada como «mezcla» no puede tener mezcla; al sacar una manzana, sabemos que contiene solo manzanas. La caja etiquetada como «naranjas» no puede tener solo naranjas, y como las manzanas ya están identificadas, debe contener la mezcla.
+RESPUESTA: Mezcla de manzanas y naranjas
+
+4. Desglosando la palabra: fe-rr-o-ca-rr-il. Contiene dos dígrafos «rr», es decir, 4 letras «r» en total.
+RESPUESTA: 4
+
+5. Al final del día 7, el caracol ha subido de forma neta 
+7
+ metros
+7 metros (
+1
+ metro por d
+ı
+ˊ
+a
+1 metro por d
+ı
+ˊ
+a). Durante el octavo día sube los 
+3
+ metros
+3 metros restantes (
+7
++
+3
+=
+10
+ metros
+7+3=10 metros) y alcanza el borde del pozo antes de volver a resbalar por la noche.
+RESPUESTA: El octavo día (día 8)

@@ -1,0 +1,19 @@
+{
+"ciudades": [
+"Alicante",
+"Barcelona",
+"Málaga",
+"Sevilla",
+"Valencia"
+
+],"habitantes_aprox": {
+"Alicante": 371896,
+"Barcelona": 1717247,
+"Málaga": 603514,
+"Sevilla": 700002,
+"Valencia": 849682
+
+},"resumen": "Este listado presenta cinco importantes capitales provinciales de la geografia peninsular junto con sus datos demograficos oficiales correspondientes al registro municipal vigente durante el presente curso estadistico.",
+
+"fecha": "2026-12-06"
+}

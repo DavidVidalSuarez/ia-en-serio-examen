@@ -1,0 +1,80 @@
+Te adjunto un CSV con las ventas mensuales de cuatro tiendas. Responde: 1) ventas totales de 2025; 2) crecimiento total de 2025 frente a 2024, en porcentaje con un decimal; 3) mes de 2025 con más ventas sumando las cuatro tiendas; 4) tienda que más crece de 2024 a 2025; 5) media mensual de Bilbao en 2025, con dos decimales.
+Chat temporal
+Tú dijiste:
+ventas.csv
+Hoja de cálculo
+Te adjunto un CSV con las ventas mensuales de cuatro tiendas. Responde: 1) ventas totales de 2025; 2) crecimiento total de 2025 frente a 2024, en porcentaje con un decimal; 3) mes de 2025 con más ventas sumando las cuatro tiendas; 4) tienda que más crece de 2024 a 2025; 5) media mensual de Bilbao en 2025, con dos decimales.
+Ha pensado durante 10s
+Analizado
+Analizado
+Analizado
+ChatGPT dijo:
+
+He analizado el CSV de ventas de las cuatro tiendas para 2024 y 2025.
+
+Resultados
+
+1. Ventas totales de 2025: 205.264 €
+
+2. Crecimiento total de 2025 frente a 2024: +6,2 %
+
+3. Mes de 2025 con más ventas: julio, con 20.964 €
+
+4. Tienda que más crece: Sevilla, con un crecimiento del 8,0 % respecto a 2024.
+
+5. Media mensual de Bilbao en 2025: 3.167,58 €
+
+Datos de comprobación
+
+Indicador
+
+	
+
+Resultado
+
+
+
+
+Ventas totales 2024
+
+	
+
+193.275 €
+
+
+
+
+Ventas totales 2025
+
+	
+
+205.264 €
+
+
+
+
+Diferencia de ventas
+
+	
+
++11.989 €
+
+
+
+
+Crecimiento global
+
+	
+
++6,2 %
+
+
+
+
+Ventas de Bilbao en 2025
+
+	
+
+38.011 €
+
+Conclusión: las ventas globales aumentaron un 6,2 % en 2025. Sevilla fue la tienda con mayor crecimiento porcentual y julio fue el mejor mes del año.

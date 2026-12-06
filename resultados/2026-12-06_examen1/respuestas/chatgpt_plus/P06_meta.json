@@ -1,0 +1,11 @@
+{
+ "prueba": "P06",
+ "producto": "ChatGPT",
+ "plan": "Plus (23 €/mes)",
+ "modelo_interfaz": "Instantánea",
+ "chat": "temporal, memoria desactivada",
+ "adjunto": "Reglamento_UE_2024_1689_ES.pdf",
+ "segundos": "21.2",
+ "terminado": true,
+ "fecha": "2026-12-06T10:38:35.585Z"
+}

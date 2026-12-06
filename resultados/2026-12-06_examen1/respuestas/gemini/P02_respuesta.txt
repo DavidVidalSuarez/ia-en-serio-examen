@@ -1,0 +1,92 @@
+PETICIÓN:
+Has dicho Este programa en Python tiene fallos. Encuéntralos, explícalos en una frase cada uno y devuélveme el…
+
+Este programa en Python tiene fallos. Encuéntralos, explícalos en una frase cada uno y devuélveme el archivo completo corregido.
+
+
+
+
+"""Pequeño gestor de gastos compartidos (tiene 3 fallos a propósito)."""
+
+
+
+
+def total(gastos):
+
+"""Suma los importes de una lista de dicts {'concepto', 'importe', 'pagador'}."""
+
+suma = 0
+
+for g in gastos[1:]:
+
+suma += g["importe"]
+
+return suma
+
+
+
+
+def por_persona(gastos, personas):
+
+"""Lo que debería pagar cada persona si se reparte a partes iguales, redondeado a céntimos."""
+
+return round(total(gastos) // len(personas), 2)
+
+
+
+
+def saldos(gastos, personas):
+
+"""Saldo de cada persona: lo que ha pagado menos su parte. Positivo = le deben dinero."""
+
+parte = por_persona(gastos, personas)
+
+pagado = {p: 0 for p in personas}
+
+for g in gastos:
+
+pagado[g["pagador"]] += g["importe"]
+
+return {p: round(parte - pagado[p], 2) for p in personas}
+
+RESPUESTA:
+Gemini ha dicho
+Fallos encontrados
+
+total omite el primer gasto: gastos[1:] salta el índice 0, dejando sin sumar el primer elemento de la lista.
+
+por_persona trunca los decimales con división entera: Usar // en lugar de / descarta los céntimos antes de redondear.
+
+saldos invierte el signo del balance: Calcula parte - pagado[p] en vez de pagado[p] - parte, haciendo que quien pagó más tenga saldo negativo en lugar de positivo.
+
+Archivo corregido
+Python
+"""Pequeño gestor de gastos compartidos (corregido)."""
+
+
+def total(gastos):
+    """Suma los importes de una lista de dicts {'concepto', 'importe', 'pagador'}."""
+    suma = 0
+    for g in gastos:
+        suma += g["importe"]
+    return suma
+
+
+def por_persona(gastos, personas):
+    """Lo que debería pagar cada persona si se reparte a partes iguales, redondeado a céntimos."""
+    if not personas:
+        return 0.0
+    return round(total(gastos) / len(personas), 2)
+
+
+def saldos(gastos, personas):
+    """Saldo de cada persona: lo que ha pagado menos su parte. Positivo = le deben dinero."""
+    parte = por_persona(gastos, personas)
+    pagado = {p: 0 for p in personas}
+    for g in gastos:
+        if g["pagador"] in pagado:
+            pagado[g["pagador"]] += g["importe"]
+    return {p: round(pagado[p] - parte, 2) for p in personas}
+
+¿Quieres que añada pruebas unitarias o liquidación de deudas?
+Sí

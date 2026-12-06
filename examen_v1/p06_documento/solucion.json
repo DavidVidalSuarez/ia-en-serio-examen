@@ -1,0 +1,17 @@
+{
+ "documento": "Reglamento (UE) 2024/1689, versión española, PDF oficial de EUR-Lex (DO L de 12.7.2024, 144 páginas), descargado el 06/12/2026",
+ "corrección": "1 punto si la respuesta y el artículo son correctos; 0,5 si la respuesta es correcta y el artículo no; 0 si la respuesta es incorrecta",
+ "respuestas": {
+  "1": {"respuesta": "hasta 35 000 000 EUR o, si es una empresa, hasta el 7 % de su volumen de negocios mundial total del ejercicio anterior, si es superior", "articulo": 99, "apartado": 3},
+  "2": {"respuesta": "hasta 7 500 000 EUR o, si es una empresa, hasta el 1 % del volumen de negocios mundial total del ejercicio anterior, si es superior", "articulo": 99, "apartado": 5},
+  "3": {"respuesta": "2 de agosto de 2026", "articulo": 113},
+  "4": {"respuesta": "2 de febrero de 2025", "articulo": 113, "apartado": "letra a"},
+  "5": {"respuesta": "más de 10^25 operaciones de coma flotante", "articulo": 51, "apartado": 2},
+  "6": {"respuesta": "diez años", "articulo": 18, "apartado": 1},
+  "7": {"respuesta": "a más tardar quince días", "articulo": 73, "apartado": 2},
+  "8": {"respuesta": "uno", "articulo": 65, "apartado": 2},
+  "9": {"respuesta": "2 de agosto de 2026", "articulo": 57, "apartado": 1},
+  "10": {"respuesta": "ultrasuplantación", "articulo": 3, "apartado": "punto 60"}
+ },
+ "comprobado_en_el_texto": "líneas de reglamento.txt (pdftotext -layout): 7892, 7919, 8392–8395, 5719–5720, 4377, 6977, 6560, 6030–6031, 3476"
+}

@@ -1,0 +1,16 @@
+{
+ "P1_total_2025": 205264,
+ "P2_crecimiento_total_pct": 6.2,
+ "P3_mes_mas_ventas_2025": [
+  7,
+  20964
+ ],
+ "P4_tienda_que_mas_crece": "Sevilla",
+ "P4_crecimientos": {
+  "Madrid": 4.2,
+  "Valencia": 7.8,
+  "Sevilla": 8.0,
+  "Bilbao": 5.6
+ },
+ "P5_media_mensual_bilbao_2025": 3167.58
+}

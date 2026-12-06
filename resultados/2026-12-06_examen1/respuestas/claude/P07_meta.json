@@ -1,0 +1,12 @@
+{
+ "prueba": "P07",
+ "producto": "Claude",
+ "plan": "Modelo del plan gratuito (Sonnet 5.5 · Medio), usado desde una cuenta de pago del canal",
+ "modelo_interfaz": "Sonnet 5.5 Medio",
+ "chat": "incógnito",
+ "modo_permiso": "Automático",
+ "adjunto": "p07_datos/ventas.csv",
+ "segundos": "10.6",
+ "terminado": true,
+ "fecha": "2026-12-06T11:51:23.868Z"
+}

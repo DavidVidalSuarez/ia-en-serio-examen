@@ -1,0 +1,28 @@
+PETICIÓN:
+Escribe un correo de entre 120 y 150 palabras al presidente de tu comunidad de vecinos para pedir que se revise la caldera común, que lleva una semana fallando. Tono educado pero firme. Español de España.
+
+RESPUESTA:
+Claude ha respondido: Asunto: Avería de la caldera comunitaria: solicitud de revisión urgente
+
+Asunto: Avería de la caldera comunitaria: solicitud de revisión urgente
+
+Estimado presidente:
+
+Me dirijo a usted como vecino de la comunidad para trasladarle una incidencia que nos afecta a todos: la caldera común lleva una semana sin funcionar correctamente. Estamos en pleno mes de diciembre, con temperaturas bajas, y la falta de calefacción y de agua caliente está causando molestias importantes en las viviendas.
+
+Le ruego que contacte cuanto antes con la empresa de mantenimiento para que realice una revisión completa y repare la avería. Entiendo que estas gestiones requieren tiempo, pero la situación no admite más demoras.
+
+Le agradecería que me informase de las gestiones realizadas hasta ahora y de la fecha prevista para la intervención. Si fuera necesario convocar una reunión extraordinaria o aprobar algún gasto, cuente con mi disposición para colaborar.
+
+Quedo a la espera de su respuesta y le agradezco de antemano su atención.
+
+Un cordial saludo,
+
+[Nombre y apellidos]
+[Piso y puerta]
+[Teléfono de contacto]
+
+
+
+
+ahora

@@ -1,0 +1,91 @@
+Te adjunto el Reglamento (UE) 2024/1689 de inteligencia artificial. Responde a estas diez preguntas usando solo el documento y cita el artículo en el que se basa cada respuesta. ¿Qué multa máxima prevé el Reglamento por no respetar la prohibición de las prácticas de IA del artículo 5? ¿Qué multa máxima prevé por presentar información inexacta, incompleta o engañosa a organismos notificados o a las autoridades nacionales competentes en respuesta a una solicitud? ¿A partir de qué fecha es aplicable el Reglamento con carácter general? ¿A partir de qué fecha son aplicables los capítulos I y II? ¿A partir de qué cantidad de cálculo utilizada para el entrenamiento se presume que un modelo de IA de uso general tiene capacidades de gran impacto? ¿Durante cuántos años debe el proveedor mantener a disposición de las autoridades la documentación técnica de un sistema de IA de alto riesgo? ¿Cuál es el plazo máximo para notificar un incidente grave desde que el proveedor o el responsable del despliegue tienen conocimiento de él? ¿Cuántos representantes por Estado miembro tiene el Consejo Europeo de Inteligencia Artificial? ¿Antes de qué fecha debe estar operativo en cada Estado miembro al menos un espacio controlado de pruebas para la IA a escala nacional? ¿Qué nombre da el Reglamento a un contenido de imagen, audio o vídeo generado o manipulado por una IA que se asemeja a personas, objetos, lugares u otras entidades o sucesos reales y que puede inducir a pensar erróneamente que es auténtico o verídico?
+Chat temporal
+Tú dijiste:
+Reglamento_UE_2024_1689_ES.pdf
+PDF
+Te adjunto el Reglamento (UE) 2024/1689 de inteligencia artificial. Responde a estas diez preguntas usando solo el documento y cita el artículo en el que se basa cada respuesta.
+1. ¿Qué multa máxima prevé el Reglamento por no respetar la prohibición de las prácticas de IA del artículo 5?
+2. ¿Qué multa máxima prevé por presentar información inexacta, incompleta o engañosa a organismos notificados o a las autoridades nacionales competentes en respuesta a una solicitud?
+3. ¿A partir de qué fecha es aplicable el Reglamento con carácter general?
+4. ¿A partir de qué fecha son aplicables los capítulos I y II?
+5. ¿A partir de qué cantidad de cálculo utilizada para el entrenamiento se presume que un modelo de IA de uso general tiene capacidades de gran impacto?
+6. ¿Durante cuántos años debe el proveedor mantener a disposición de las autoridades la documentación técnica de un sistema de IA de alto riesgo?
+7. ¿Cuál es el plazo máximo para notificar un incidente grave desde que el proveedor o el responsable del despliegue tienen conocimiento de él?
+8. ¿Cuántos representantes por Estado miembro tiene el Consejo Europeo de Inteligencia Artificial?
+9. ¿Antes de qué fecha debe estar operativo en cada Estado miembro al menos un espacio controlado de pruebas para la IA a escala nacional?
+10. ¿Qué nombre da el Reglamento a un contenido de imagen, audio o vídeo generado o manipulado por una IA que se asemeja a personas, objetos, lugares u otras entidades o sucesos reales y que puede inducir a pensar erróneamente que es auténtico o verídico?
+Mostrar más
+Ha pensado durante 11s
+ChatGPT dijo:
+
+A continuación, se responden las diez preguntas utilizando exclusivamente el documento adjunto del Reglamento (UE) 2024/1689 de Inteligencia Artificial, indicando el artículo y el apartado en el que se fundamenta cada respuesta.
+
+1. ¿Qué multa máxima prevé el Reglamento por no respetar la prohibición de las prácticas de IA del artículo 5?
+
+Hasta 35.000.000 de euros o, si el infractor es una empresa, hasta el 7 % de su volumen de negocios mundial total correspondiente al ejercicio financiero anterior, si esta cuantía fuese superior.
+
+Referencia: artículo 99, apartado 3.
+
+2. ¿Qué multa máxima prevé por presentar información inexacta, incompleta o engañosa a organismos notificados o a las autoridades nacionales competentes en respuesta a una solicitud?
+
+Hasta 7.500.000 euros o, si el infractor es una empresa, hasta el 1 % de su volumen de negocios mundial total correspondiente al ejercicio financiero anterior, si esta cuantía fuese superior.
+
+Referencia: artículo 99, apartado 5.
+
+3. ¿A partir de qué fecha es aplicable el Reglamento con carácter general?
+
+A partir del 2 de agosto de 2026.
+
+Referencia: artículo 113.
+
+4. ¿A partir de qué fecha son aplicables los capítulos I y II?
+
+A partir del 2 de febrero de 2025.
+
+Referencia: artículo 113, letra a).
+
+5. ¿A partir de qué cantidad de cálculo utilizada para el entrenamiento se presume que un modelo de IA de uso general tiene capacidades de gran impacto?
+
+Cuando la cantidad acumulada de cálculo utilizada para su entrenamiento, medida en operaciones de coma flotante, sea superior a 10²⁵.
+
+Referencia: artículo 51, apartado 2.
+
+6. ¿Durante cuántos años debe el proveedor mantener a disposición de las autoridades la documentación técnica de un sistema de IA de alto riesgo?
+
+Durante 10 años, a contar desde la introducción en el mercado o la puesta en servicio del sistema de IA de alto riesgo.
+
+Referencia: artículo 18, apartado 1, letra a).
+
+7. ¿Cuál es el plazo máximo para notificar un incidente grave desde que el proveedor o el responsable del despliegue tienen conocimiento de él?
+
+El plazo máximo general es de 15 días desde que tengan conocimiento del incidente grave.
+
+No obstante, se establecen dos plazos especiales:
+
+2 días en caso de infracción generalizada o de un incidente grave contemplado en el artículo 3, punto 49, letra b).
+
+10 días en caso de fallecimiento de una persona.
+
+Referencia: artículo 73, apartados 2, 3 y 4.
+
+8. ¿Cuántos representantes por Estado miembro tiene el Consejo Europeo de Inteligencia Artificial?
+
+Un representante por Estado miembro.
+
+Referencia: artículo 65, apartado 2.
+
+9. ¿Antes de qué fecha debe estar operativo en cada Estado miembro al menos un espacio controlado de pruebas para la IA a escala nacional?
+
+Debe estar operativo, a más tardar, el 2 de agosto de 2026.
+
+Referencia: artículo 57, apartado 1.
+
+10. ¿Qué nombre da el Reglamento a un contenido de imagen, audio o vídeo generado o manipulado por una IA que se asemeja a personas, objetos, lugares u otras entidades o sucesos reales y que puede inducir a pensar erróneamente que es auténtico o verídico?
+
+El Reglamento lo denomina «ultrasuplantación».
+
+Referencia: artículo 3, punto 60.
+
+Aclaración sobre las preguntas 1 y 2: en el caso de las pymes, incluidas las empresas emergentes, se aplica como límite el menor de los dos importes (la cantidad fija o la correspondiente al porcentaje del volumen de negocios), conforme al artículo 99, apartado 6.
+
+Todas las respuestas se han obtenido del documento adjunto, sin recurrir a fuentes externas.

@@ -1,0 +1,11 @@
+{
+ "prueba": "P09",
+ "producto": "Gemini",
+ "plan": "Gratis",
+ "modelo_interfaz": "Automático",
+ "chat": "conversación temporal",
+ "adjunto": "p09_vision/grafico.png",
+ "segundos": "4.6",
+ "terminado": true,
+ "fecha": "2026-12-06T11:37:00.171Z"
+}

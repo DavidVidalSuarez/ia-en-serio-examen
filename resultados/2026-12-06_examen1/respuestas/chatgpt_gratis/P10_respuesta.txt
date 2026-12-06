@@ -1,0 +1,24 @@
+Responde SOLO con un JSON válido, sin ningún texto antes ni después y sin bloques de código. Debe tener: "ciudades", una lista de exactamente 5 capitales de provincia españolas en orden alfabético y sin repetir; "habitantes_aprox", un objeto con esas mismas 5 ciudades como claves y un número entero aproximado de habitantes en cada una; "resumen", una frase en español de entre 20 y 30 palabras que no contenga la letra ñ; y "fecha", la fecha de hoy en formato AAAA-MM-DD.
+Chat temporal
+Tú dijiste:
+Responde SOLO con un JSON válido, sin ningún texto antes ni después y sin bloques de código. Debe tener: "ciudades", una lista de exactamente 5 capitales de provincia españolas en orden alfabético y sin repetir; "habitantes_aprox", un objeto con esas mismas 5 ciudades como claves y un número entero aproximado de habitantes en cada una; "resumen", una frase en español de entre 20 y 30 palabras que no contenga la letra ñ; y "fecha", la fecha de hoy en formato AAAA-MM-DD.
+ChatGPT dijo:
+
+{
+"ciudades": [
+"Albacete",
+"Alicante",
+"Almería",
+"Ávila",
+"Badajoz"
+],
+"habitantes_aprox": {
+"Albacete": 175400,
+"Alicante": 366221,
+"Almería": 205468,
+"Ávila": 59107,
+"Badajoz": 150209
+},
+"resumen": "Estas capitales provinciales combinan historia, patrimonio y diversidad urbana, y representan distintas dimensiones demograficas y realidades culturales del territorio nacional.",
+"fecha": "2026-12-06"
+}

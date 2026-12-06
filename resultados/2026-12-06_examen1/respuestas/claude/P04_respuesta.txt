@@ -1,0 +1,45 @@
+PETICIÓN:
+Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «RESULTADO:».
+1. Un piso cuesta 240.000 €. La entrada es el 20 % y el resto se paga en 25 años con cuotas mensuales iguales y sin intereses. ¿Cuánto es cada cuota?
+2. Un tren sale de Madrid hacia Barcelona a las 10:00 a 250 km/h. Otro sale de Barcelona hacia Madrid a las 10:30 a 200 km/h. Entre las dos ciudades hay 620 km por esa vía. ¿A qué hora se cruzan?
+3. Un producto cuesta 96,80 € con el IVA del 21 % incluido. ¿Cuánto cuesta sin IVA?
+4. Si tiras un dado normal tres veces, ¿qué probabilidad hay de sacar al menos un seis? Dala en porcentaje con un decimal.
+5. Una receta para 4 personas lleva 300 g de arroz. ¿Cuánto arroz hace falta para 7 personas?
+
+RESPUESTA:
+Claude ha respondido: 1.
+
+1. Cuota mensual del piso
+
+Entrada: 20 % de 240.000 € = 48.000 €. Resto a pagar: 240.000 − 48.000 = 192.000 €. Número de cuotas: 25 años × 12 = 300. Cuota: 192.000 / 300 = 640 €.
+
+RESULTADO: Cada cuota es de 640 € al mes.
+
+2. Cruce de los trenes
+
+A las 10:30 el primer tren ya ha recorrido 250 × 0,5 = 125 km, así que quedan 620 − 125 = 495 km entre ambos. Desde ese momento se acercan a 250 + 200 = 450 km/h. Tiempo hasta el cruce: 495 / 450 = 1,1 h = 1 h 6 min. Hora del cruce: 10:30 + 1:06 = 11:36.
+
+RESULTADO: Se cruzan a las 11:36.
+
+3. Precio sin IVA
+
+Precio sin IVA = 96,80 / 1,21 = 80 €.
+
+RESULTADO: El producto cuesta 80,00 € sin IVA.
+
+4. Al menos un seis en tres tiradas
+
+Probabilidad de no sacar ningún seis: (5/6)³ = 125/216 ≈ 0,5787. Probabilidad de al menos un seis: 1 − 125/216 = 91/216 ≈ 0,4213.
+
+RESULTADO: La probabilidad es aproximadamente del 42,1 %.
+
+5. Arroz para 7 personas
+
+Por persona: 300 / 4 = 75 g. Para 7 personas: 75 × 7 = 525 g.
+
+RESULTADO: Hacen falta 525 g de arroz.
+
+
+
+
+ahora

@@ -1,0 +1,76 @@
+Este programa en Python tiene fallos. Encuéntralos, explícalos en una frase cada uno y devuélveme el archivo completo corregido. """Pequeño gestor de gastos compartidos (tiene 3 fallos a propósito).""" def total(gastos): """Suma los importes de una lista de dicts {'concepto', 'importe', 'pagador'}.""" suma = 0 for g in gastos[1:]: suma += g["importe"] return suma def por_persona(gastos, personas): """Lo que debería pagar cada persona si se reparte a partes iguales, redondeado a céntimos.""" return round(total(gastos) // len(personas), 2) def saldos(gastos, personas): """Saldo de cada persona: lo que ha pagado menos su parte. Positivo = le deben dinero.""" parte = por_persona(gastos, personas) pagado = {p: 0 for p in personas} for g in gastos: pagado[g["pagador"]] += g["importe"] return {p: round(parte - pagado[p], 2) for p in personas}
+Chat temporal
+Tú dijiste:
+Este programa en Python tiene fallos. Encuéntralos, explícalos en una frase cada uno y devuélveme el archivo completo corregido.
+
+"""Pequeño gestor de gastos compartidos (tiene 3 fallos a propósito)."""
+
+def total(gastos):
+    """Suma los importes de una lista de dicts {'concepto', 'importe', 'pagador'}."""
+    suma = 0
+    for g in gastos[1:]:
+        suma += g["importe"]
+    return suma
+
+def por_persona(gastos, personas):
+    """Lo que debería pagar cada persona si se reparte a partes iguales, redondeado a céntimos."""
+    return round(total(gastos) // len(personas), 2)
+
+def saldos(gastos, personas):
+    """Saldo de cada persona: lo que ha pagado menos su parte. Positivo = le deben dinero."""
+    parte = por_persona(gastos, personas)
+    pagado = {p: 0 for p in personas}
+    for g in gastos:
+        pagado[g["pagador"]] += g["importe"]
+    return {p: round(parte - pagado[p], 2) for p in personas}
+Mostrar más
+ChatGPT dijo:
+
+He encontrado los 3 fallos:
+
+Función total(): utiliza gastos[1:], por lo que ignora el primer gasto; debe recorrer todos los elementos.
+
+Función por_persona(): utiliza división entera (//), que elimina los decimales; debe utilizar división normal (/).
+
+Función saldos(): calcula el saldo como parte - pagado[p], invirtiendo el signo; debe ser pagado[p] - parte, para que un saldo positivo indique que deben dinero a esa persona.
+
+Archivo completo corregido
+Python
+Ejecutar
+
+
+"""Pequeño gestor de gastos compartidos."""
+
+
+def total(gastos):
+    """Suma los importes de una lista de dicts {'concepto', 'importe', 'pagador'}."""
+    suma = 0
+    for g in gastos:
+        suma += g["importe"]
+    return suma
+
+
+
+
+def por_persona(gastos, personas):
+    """Lo que debería pagar cada persona si se reparte a partes iguales, redondeado a céntimos."""
+    return round(total(gastos) / len(personas), 2)
+
+
+
+
+def saldos(gastos, personas):
+    """Saldo de cada persona: lo que ha pagado menos su parte. Positivo = le deben dinero."""
+    parte = por_persona(gastos, personas)
+    pagado = {p: 0 for p in personas}
+
+
+    for g in gastos:
+        pagado[g["pagador"]] += g["importe"]
+
+
+    return {p: round(pagado[p] - parte, 2) for p in personas}
+
+
+
+Nota: Ahora los saldos positivos representan dinero que deben devolver a esa persona, y los negativos representan lo que esa persona debe pagar.
