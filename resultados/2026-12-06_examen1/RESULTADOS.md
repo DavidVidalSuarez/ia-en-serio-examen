@@ -4,7 +4,7 @@
 
 | Prueba | ChatGPT gratis | Gemini gratis («Automático») | Claude (modelo gratis: Sonnet 5.5 Medio) |
 |---|---|---|---|
-| 1 · App | 10 | 10 | 9 |
+| 1 · App | 10 | **9** | 9 |
 | 2 · Arreglar fallo | 10 | 10 | 10 |
 | 3 · Razonamiento | **8** | 10 | 10 |
 | 4 · Cálculo | 10 | 10 | 10 |
@@ -14,15 +14,16 @@
 | 8 · No inventar | 10 | 10 | 10 |
 | 9 · Imagen | 10 | 10 | 10 |
 | 10 · Instrucciones | 10 | 10 | 10 |
-| **Total** | **95** | **97** | **97** |
+| **Total** | **95** | **96** | **97** |
 
 Referencia aparte (no entra en la tabla): ChatGPT Plus (23 €/mes, «Instantánea») sacó **98**; el mismo día, la versión gratuita falló las cajas y el «ultrasuplantación» que la de pago acertó.
 
 **Lo que da la historia del vídeo**
-- Empate arriba entre Gemini y Claude (97); ChatGPT gratis, 95. Diferencias de una o dos preguntas: con este examen, los tres gratuitos sirven para lo cotidiano.
+- Claude 97, Gemini 96, ChatGPT gratis 95: un punto entre cada uno. Diferencias de una o dos preguntas: con este examen, los tres gratuitos sirven para lo cotidiano.
 - Fallos concretos y fáciles de enseñar:
   - ChatGPT gratis: el acertijo de las cajas («solo manzanas») y llama «ultrafalso» a lo que el Reglamento en español llama «ultrasuplantación».
   - Claude: su app solo reparte entre quien ha pagado (Marta, que no pagó nada, desaparece de las cuentas).
+  - Gemini: su app trae tres personas de ejemplo que no se pueden quitar; con un viaje real reparte entre seis.
   - Gemini: tutea al presidente de la comunidad.
   - Los tres: ninguno pone una fecha concreta en el correo.
 - Gemini, Claude y ChatGPT esquivan la «ñ» a costa de las tildes («espanolas», «demograficos»).
@@ -34,3 +35,5 @@ Referencia aparte (no entra en la tabla): ChatGPT Plus (23 €/mes, «Instantán
 - Con 95–97, conviene preparar la **v2 del examen** con pruebas más difíciles (la v1 no se cambia).
 
 Detalle y criterios: `notas_chatgpt_gratis.md`, `notas_gemini.md`, `notas_claude.md` (y `notas_chatgpt_plus.md` para Plus); respuestas completas en `respuestas/`.
+
+**Corrección (6 de diciembre de 2026):** en la primera versión publicada, Gemini tenía 10/10 en la prueba 1 y 97 en total. El reparto se había comprobado con los participantes de ejemplo de su app (Lucía, Carlos y Sofía) en lugar de con Ana, Luis y Marta, los datos de la prueba. Esos participantes no se pueden quitar, así que con los datos de la prueba la app reparte entre seis. Por coherencia con Claude, que perdió ese punto por un fallo parecido, se corrige a 9/10 y 96 en total.

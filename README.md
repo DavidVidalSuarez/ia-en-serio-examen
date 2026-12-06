@@ -27,13 +27,15 @@ La v1 no se cambia: si alguna prueba se modifica, será la v2, y sus notas no se
 
 | Modelo | Nota |
 |---|---|
-| Gemini (gratis, modo «Automático») | **97** |
 | Claude (modelo del plan gratuito: Sonnet 5.5 · Medio)* | **97** |
+| Gemini (gratis, modo «Automático») | **96** |
 | ChatGPT (gratis) | **95** |
 
 \* Claude se probó desde una cuenta de pago con el mismo modelo y esfuerzo que da el plan gratuito, porque la cuenta gratuita nueva pedía verificar la identidad con documento oficial.
 
 Referencia aparte: ChatGPT Plus (23 €/mes, modo «Instantánea») sacó 98 el mismo día.
+
+**Corrección:** Gemini aparecía con 97 en la primera versión publicada; se corrigió a 96 el mismo día (prueba 1, reparto de la app). Detalle en `resultados/2026-12-06_examen1/notas_gemini.md`.
 
 Detalle por prueba, criterios y tiempos: [`resultados/2026-12-06_examen1/RESULTADOS.md`](resultados/2026-12-06_examen1/RESULTADOS.md). Respuestas completas de cada modelo en [`resultados/2026-12-06_examen1/respuestas/`](resultados/2026-12-06_examen1/respuestas/).
 
