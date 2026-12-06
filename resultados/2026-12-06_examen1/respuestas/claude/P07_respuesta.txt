@@ -1,0 +1,21 @@
+PETICIÓN:
+Te adjunto un CSV con las ventas mensuales de cuatro tiendas. Responde: 1) ventas totales de 2025; 2) crecimiento total de 2025 frente a 2024, en porcentaje con un decimal; 3) mes de 2025 con más ventas sumando las cuatro tiendas; 4) tienda que más crece de 2024 a 2025; 5) media mensual de Bilbao en 2025, con dos decimales.
+[adjunto: p07_datos/ventas.csv]
+
+RESPUESTA:
+Claude ha respondido: 1) Ventas totales de 2025: 205.264 €
+Adding the Valencia and Sevilla yearly totals
+
+Adding the Valencia and Sevilla yearly totals
+Ventas totales de 2025: 205.264 €
+Crecimiento frente a 2024: +6,2 % (2024 sumó 193.275 €, es decir, 11.989 € más).
+Mes de 2025 con más ventas: julio, con 20.964 € entre las cuatro tiendas. Diciembre queda segundo con 20.588 €.
+Tienda que más crece: Sevilla, con +8,0 % (de 42.779 € a 46.213 €). Le siguen Valencia (+7,8 %), Bilbao (+5,6 %) y Madrid (+4,2 %).
+Media mensual de Bilbao en 2025: 3.167,58 € (38.011 € en el año entre 12 meses).
+
+Los cálculos los he hecho a mano sobre los datos del CSV, sin ejecutar código.
+
+
+
+
+ahora

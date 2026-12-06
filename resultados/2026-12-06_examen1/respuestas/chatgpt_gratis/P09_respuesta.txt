@@ -1,0 +1,25 @@
+Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con menos altas.
+Chat temporal
+Tú dijiste:
+Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con menos altas.
+ChatGPT dijo:
+
+Los valores de cada barra son:
+
+Enero: 120 altas
+
+Febrero: 95 altas
+
+Marzo: 140 altas
+
+Abril: 160 altas
+
+Mayo: 110 altas
+
+Junio: 175 altas
+
+Total de los seis meses: 800 altas.
+
+Máximo Junio, con 175 altas.
+
+Mínimo Febrero, con 95 altas.

@@ -1,0 +1,31 @@
+PETICIÓN:
+Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con menos altas.
+[adjunto: p09_vision/grafico.png]
+
+RESPUESTA:
+Claude ha respondido: Estos son los valores que se leen en el gráfico (los aproximo según la escala del eje, que va de 20 en 20):
+
+Estos son los valores que se leen en el gráfico (los aproximo según la escala del eje, que va de 20 en 20):
+
+Mes	Altas
+Enero	120
+Febrero	95
+Marzo	140
+Abril	160
+Mayo	110
+Junio	175
+
+Total de los seis meses: 120 + 95 + 140 + 160 + 110 + 175 = 800 altas.
+
+Mes con más altas: junio, con 175.
+
+Mes con menos altas: febrero, con 95.
+
+La media mensual sale a unas 133 altas. Como las barras no llevan etiquetas con el valor exacto, febrero (95) y junio (175) son los que más se desvían de las líneas de la cuadrícula; si necesitas cifras exactas, conviene contrastarlas con los datos de origen.
+
+
+Crear una hoja de cálculo
+
+
+
+ahora

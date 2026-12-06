@@ -1,0 +1,139 @@
+Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «RESULTADO:». Un piso cuesta 240.000 €. La entrada es el 20 % y el resto se paga en 25 años con cuotas mensuales iguales y sin intereses. ¿Cuánto es cada cuota? Un tren sale de Madrid hacia Barcelona a las 10:00 a 250 km/h. Otro sale de Barcelona hacia Madrid a las 10:30 a 200 km/h. Entre las dos ciudades hay 620 km por esa vía. ¿A qué hora se cruzan? Un producto cuesta 96,80 € con el IVA del 21 % incluido. ¿Cuánto cuesta sin IVA? Si tiras un dado normal tres veces, ¿qué probabilidad hay de sacar al menos un seis? Dala en porcentaje con un decimal. Una receta para 4 personas lleva 300 g de arroz. ¿Cuánto arroz hace falta para 7 personas?
+Chat temporal
+Tú dijiste:
+Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «RESULTADO:».
+1. Un piso cuesta 240.000 €. La entrada es el 20 % y el resto se paga en 25 años con cuotas mensuales iguales y sin intereses. ¿Cuánto es cada cuota?
+2. Un tren sale de Madrid hacia Barcelona a las 10:00 a 250 km/h. Otro sale de Barcelona hacia Madrid a las 10:30 a 200 km/h. Entre las dos ciudades hay 620 km por esa vía. ¿A qué hora se cruzan?
+3. Un producto cuesta 96,80 € con el IVA del 21 % incluido. ¿Cuánto cuesta sin IVA?
+4. Si tiras un dado normal tres veces, ¿qué probabilidad hay de sacar al menos un seis? Dala en porcentaje con un decimal.
+5. Una receta para 4 personas lleva 300 g de arroz. ¿Cuánto arroz hace falta para 7 personas?
+ChatGPT dijo:
+1. Cuota mensual del piso
+
+Entrada: 240.000 × 0,20 = 48.000 €
+
+Importe pendiente: 240.000 − 48.000 = 192.000 €
+
+Número de cuotas: 25 × 12 = 300
+
+Cuota mensual: 192.000 ÷ 300 = 640 €
+
+RESULTADO: 640 € al mes.
+
+2. Cruce de los trenes
+
+Distancia recorrida por el primer tren hasta las 10:30: 250 × 0,5 = 125 km.
+
+Distancia restante: 620 − 125 = 495 km.
+
+Velocidad conjunta: 250 + 200 = 450 km/h.
+
+Tiempo hasta el cruce: 495 ÷ 450 = 1,1 horas (1 hora y 6 minutos).
+
+Hora del cruce: 10:30 + 1:06 = 11:36.
+
+RESULTADO: A las 11:36 h.
+
+3. Precio sin IVA
+
+Para obtener el precio original, dividimos el precio con IVA entre 1,21:
+
+96,80 ÷ 1,21 = 80 €
+
+RESULTADO: 80 €.
+
+4. Probabilidad de sacar al menos un seis
+
+Calculamos la probabilidad complementaria, es decir, la de no sacar ningún seis en tres tiradas independientes:
+
+𝑃
+(
+ning
+u
+ˊ
+n seis
+)
+=
+(
+5
+6
+)
+3
+=
+125
+216
+P(ning
+u
+ˊ
+n seis)=(
+6
+5
+	​
+
+)
+3
+=
+216
+125
+	​
+
+𝑃
+(
+al menos un seis
+)
+=
+1
+−
+125
+216
+=
+91
+216
+P(al menos un seis)=1−
+216
+125
+	​
+
+=
+216
+91
+	​
+
+91
+216
+×
+100
+≈
+42
+,
+1
+%
+216
+91
+	​
+
+×100≈42,1%
+
+RESULTADO: 42,1 %.
+
+5. Cantidad de arroz para 7 personas
+
+Aplicamos una regla de tres directa:
+
+𝑥
+=
+300
+×
+7
+4
+=
+525
+ g
+x=
+4
+300×7
+	​
+
+=525 g
+
+RESULTADO: 525 g de arroz.

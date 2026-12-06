@@ -1,0 +1,14 @@
+{
+ "valores": {
+  "Ene": 120,
+  "Feb": 95,
+  "Mar": 140,
+  "Abr": 160,
+  "May": 110,
+  "Jun": 175
+ },
+ "total": 800,
+ "mes_max": "Jun",
+ "mes_min": "Feb",
+ "tolerancia": 5
+}

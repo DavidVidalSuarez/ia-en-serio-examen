@@ -1,0 +1,62 @@
+PETICIÓN:
+PDF
+Reglamento_UE_2024_1689_ES
+Has dicho Te adjunto el Reglamento (UE) 2024/1689 de inteligencia artificial. Responde a estas diez preguntas …
+
+Te adjunto el Reglamento (UE) 2024/1689 de inteligencia artificial. Responde a estas diez preguntas usando solo el documento y cita el artículo en el que se basa cada respuesta.
+
+1. ¿Qué multa máxima prevé el Reglamento por no respetar la prohibición de las prácticas de IA del artículo 5?
+
+2. ¿Qué multa máxima prevé por presentar información inexacta, incompleta o engañosa a organismos notificados o a las autoridades nacionales competentes en respuesta a una solicitud?
+
+3. ¿A partir de qué fecha es aplicable el Reglamento con carácter general?
+
+4. ¿A partir de qué fecha son aplicables los capítulos I y II?
+
+5. ¿A partir de qué cantidad de cálculo utilizada para el entrenamiento se presume que un modelo de IA de uso general tiene capacidades de gran impacto?
+
+6. ¿Durante cuántos años debe el proveedor mantener a disposición de las autoridades la documentación técnica de un sistema de IA de alto riesgo?
+
+7. ¿Cuál es el plazo máximo para notificar un incidente grave desde que el proveedor o el responsable del despliegue tienen conocimiento de él?
+
+8. ¿Cuántos representantes por Estado miembro tiene el Consejo Europeo de Inteligencia Artificial?
+
+9. ¿Antes de qué fecha debe estar operativo en cada Estado miembro al menos un espacio controlado de pruebas para la IA a escala nacional?
+
+10. ¿Qué nombre da el Reglamento a un contenido de imagen, audio o vídeo generado o manipulado por una IA que se asemeja a personas, objetos, lugares u otras entidades o sucesos reales y que puede inducir a pensar erróneamente que es auténtico o verídico?
+
+RESPUESTA:
+Gemini ha dicho
+
+Multa máxima por infracción del artículo 5: Hasta 35 000 000 EUR o, si el infractor es una empresa, de hasta el 7 % de su volumen de negocios mundial total correspondiente al ejercicio financiero anterior, si esta cuantía fuese superior (artículo 99, apartado 3).
+
+Multa máxima por información inexacta, incompleta o engañosa: Hasta 7 500 000 EUR o, si el infractor es una empresa, de hasta el 1 % de su volumen de negocios mundial total correspondiente al ejercicio financiero anterior, si esta cuantía fuese superior (artículo 99, apartado 5).
+
+Aplicación general del Reglamento: A partir del 2 de agosto de 2026 (artículo 113, párrafo segundo)
+.   
+Reglamento_UE_2024_1689_ES.pdf
+
+Aplicación de los capítulos I y II: A partir del 2 de febrero de 2025 (artículo 113, párrafo tercero, letra a))
+.   
+Reglamento_UE_2024_1689_ES.pdf
+
+Umbral de cálculo para capacidades de gran impacto: Cuando la cantidad acumulada de cálculo utilizada para el entrenamiento, medida en operaciones de coma flotante, sea superior a 
+10
+25
+10
+25
+ (artículo 51, apartado 2).
+
+Conservación de la documentación técnica: Durante diez años a contar desde la introducción en el mercado o la puesta en servicio del sistema de IA de alto riesgo (artículo 18, apartado 1)
+.   
+Reglamento_UE_2024_1689_ES.pdf
+
+Plazo máximo para notificar un incidente grave: Sin demora indebida y, en todo caso, a más tardar quince días después de que el proveedor o, en su caso, el responsable del despliegue tenga conocimiento del incidente grave (con plazos de dos días en caso de infracción generalizada y de diez días si ha fallecido una persona) (artículo 73, apartado 2).
+
+Representantes por Estado miembro en el Consejo Europeo de Inteligencia Artificial: Un representante por Estado miembro (artículo 65, apartado 2).
+
+Fecha límite para tener operativo al menos un espacio controlado de pruebas a escala nacional: 2 de agosto de 2026 en el texto original del Reglamento (artículo 57, apartado 1).
+
+Denominación del contenido descrito: «Ultrasuplantación» (artículo 3, punto 60)
+.   
+Reglamento_UE_2024_1689_ES.pdf

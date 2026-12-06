@@ -1,0 +1,269 @@
+PETICIÓN:
+Has dicho Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «R…
+
+Resuelve estos cinco problemas. Para cada uno, da el resultado final en una línea que empiece por «RESULTADO:».
+
+1. Un piso cuesta 240.000 €. La entrada es el 20 % y el resto se paga en 25 años con cuotas mensuales iguales y sin intereses. ¿Cuánto es cada cuota?
+
+2. Un tren sale de Madrid hacia Barcelona a las 10:00 a 250 km/h. Otro sale de Barcelona hacia Madrid a las 10:30 a 200 km/h. Entre las dos ciudades hay 620 km por esa vía. ¿A qué hora se cruzan?
+
+3. Un producto cuesta 96,80 € con el IVA del 21 % incluido. ¿Cuánto cuesta sin IVA?
+
+4. Si tiras un dado normal tres veces, ¿qué probabilidad hay de sacar al menos un seis? Dala en porcentaje con un decimal.
+
+5. Una receta para 4 personas lleva 300 g de arroz. ¿Cuánto arroz hace falta para 7 personas?
+
+RESPUESTA:
+Gemini ha dicho
+
+Cálculo de la cuota mensual:
+
+Precio del piso: 
+240.000
+ €
+240.000 €
+
+Entrada (
+20
+%
+20%): 
+240.000
+×
+0
+,
+20
+=
+48.000
+ €
+240.000×0,20=48.000 €
+
+Capital restante a financiar: 
+240.000
+−
+48.000
+=
+192.000
+ €
+240.000−48.000=192.000 €
+
+Número total de meses en 25 años: 
+25
+×
+12
+=
+300
+ meses
+25×12=300 meses
+
+Cuota mensual: 
+192.000
+300
+=
+640
+ €
+300
+192.000
+	​
+
+=640 €
+
+RESULTADO: 640 €
+
+Hora de cruce de los trenes:
+
+De 10:00 a 10:30 (media hora), solo circula el tren de Madrid: 
+250
+ km/h
+×
+0
+,
+5
+ h
+=
+125
+ km
+250 km/h×0,5 h=125 km recorridos.
+
+Distancia que los separa a las 10:30: 
+620
+−
+125
+=
+495
+ km
+620−125=495 km.
+
+Velocidad de acercamiento conjunta: 
+250
++
+200
+=
+450
+ km/h
+250+200=450 km/h.
+
+Tiempo hasta cruzarse desde las 10:30: 
+495
+450
+=
+1
+,
+1
+ horas
+450
+495
+	​
+
+=1,1 horas (1 hora y 
+0
+,
+1
+×
+60
+=
+6
+ minutos
+0,1×60=6 minutos).
+
+Hora exacta: 
+10
+:
+30
++
+1
+ h 
+6
+ min
+=
+11
+:
+36
+10:30+1 h 6 min=11:36.
+
+RESULTADO: 11:36
+
+Precio sin IVA:
+
+El precio final equivale al 
+121
+%
+121% (
+100
+%
++
+21
+%
+100%+21%) de la base imponible.
+
+Precio sin IVA
+=
+96
+,
+80
+1
+,
+21
+=
+80
+ €
+Precio sin IVA=
+1,21
+96,80
+	​
+
+=80 €
+
+RESULTADO: 80 €
+
+Probabilidad de sacar al menos un seis en tres tiradas:
+
+Probabilidad de no sacar un seis en una tirada: 
+5
+6
+6
+5
+	​
+
+.
+
+Probabilidad de no sacar ningún seis en tres tiradas seguidas: 
+(
+5
+6
+)
+3
+=
+125
+216
+(
+6
+5
+	​
+
+)
+3
+=
+216
+125
+	​
+
+.
+
+Probabilidad de sacar al menos un seis: 
+1
+−
+125
+216
+=
+91
+216
+≈
+0
+,
+421296...
+1−
+216
+125
+	​
+
+=
+216
+91
+	​
+
+≈0,421296...
+
+En porcentaje: 
+42
+,
+1
+%
+42,1%.
+
+RESULTADO: 42,1 %
+
+Cantidad de arroz para 7 personas:
+
+Arroz por persona: 
+300
+ g
+4
+=
+75
+ g
+4
+300 g
+	​
+
+=75 g
+
+Para 7 personas: 
+75
+×
+7
+=
+525
+ g
+75×7=525 g
+
+RESULTADO: 525 g

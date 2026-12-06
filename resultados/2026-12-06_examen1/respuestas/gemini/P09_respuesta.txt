@@ -1,0 +1,45 @@
+PETICIÓN:
+Has dicho Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con me…
+
+Mira este gráfico. Dime el valor de cada barra, el total de los seis meses y el mes con más y con menos altas.
+
+RESPUESTA:
+Gemini ha dicho
+
+Valores por mes:
+
+Enero: 120
+
+Febrero: 95
+
+Marzo: 140
+
+Abril: 160
+
+Mayo: 110
+
+Junio: 175
+   
+grafico.png
+
+Resumen del semestre:
+
+Total de los seis meses: 800 altas (
+120
++
+95
++
+140
++
+160
++
+110
++
+175
+120+95+140+160+110+175)
+
+Mes con más altas: Junio (175)
+
+Mes con menos altas: Febrero (95)
+   
+grafico.png

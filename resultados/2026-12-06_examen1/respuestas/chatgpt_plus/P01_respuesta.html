@@ -1,0 +1,1102 @@
+
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+    <title>Gastos del viaje</title>
+
+    <style>
+        :root {
+            --primario: #2563eb;
+            --fondo: #f1f5f9;
+            --blanco: #ffffff;
+            --texto: #1e293b;
+            --secundario: #64748b;
+            --borde: #e2e8f0;
+            --verde: #15803d;
+            --rojo: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        h2 {
+            font-size: 19px;
+            margin: 0 0 20px;
+        }
+
+        p {
+            color: var(--secundario);
+            line-height: 1.5;
+        }
+
+        .tarjeta {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px #00000005;
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .indicador {
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .indicador span {
+            display: block;
+            color: var(--secundario);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .indicador strong {
+            font-size: clamp(18px, 4vw, 27px);
+            color: var(--primario);
+            overflow-wrap: anywhere;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input, select, button {
+            font: inherit;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            color: var(--texto);
+            min-width: 0;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid var(--primario);
+            outline-offset: 2px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            background: var(--primario);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .fila {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .fila input {
+            flex: 1;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .anadir-gasto {
+            width: 100%;
+        }
+
+        .participantes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .persona {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .persona button {
+            padding: 2px 6px;
+            background: transparent;
+            color: #1d4ed8;
+            font-size: 18px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            border-bottom: 1px solid var(--borde);
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            font-size: 13px;
+            color: var(--secundario);
+            background: #f8fafc;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .importe {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .borrar {
+            background: #fef2f2;
+            color: var(--rojo);
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+
+        .positivo {
+            color: var(--verde);
+            font-weight: 600;
+        }
+
+        .negativo {
+            color: var(--rojo);
+            font-weight: 600;
+        }
+
+        .neutro {
+            color: var(--secundario);
+        }
+
+        .vacio {
+            text-align: center;
+            color: var(--secundario);
+            padding: 24px 10px;
+            font-size: 14px;
+        }
+
+        .transferencia {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--borde);
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .transferencia:last-child {
+            border-bottom: none;
+        }
+
+        .nota {
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .aviso {
+            padding: 12px;
+            background: #fef2f2;
+            color: var(--rojo);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--secundario);
+            padding: 10px 0 20px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            .tarjeta {
+                padding: 16px;
+            }
+
+            .campos {
+                grid-template-columns: 1fr;
+            }
+
+            .resumen {
+                gap: 7px;
+            }
+
+            .indicador {
+                padding: 15px 6px;
+            }
+
+            th, td {
+                padding: 12px 8px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <div style="font-size: 42px" aria-hidden="true">🧳</div>
+            <h1>Gastos del viaje</h1>
+            <p>Compartid los gastos y disfrutad del viaje.</p>
+        </header>
+
+        <div id="aviso" class="aviso" role="alert" hidden></div>
+
+        <section class="resumen" aria-label="Resumen del viaje">
+            <div class="indicador">
+                <span>Gasto total</span>
+                <strong id="total">0,00 €</strong>
+            </div>
+
+            <div class="indicador">
+                <span>Por persona (media)</span>
+                <strong id="porPersona">0,00 €</strong>
+            </div>
+
+            <div class="indicador">
+                <span>Participantes</span>
+                <strong id="numeroPersonas">0</strong>
+            </div>
+        </section>
+
+        <section class="tarjeta">
+            <h2>👥 Participantes</h2>
+
+            <form id="formPersona">
+                <label for="nombre">Nombre del participante</label>
+
+                <div class="fila">
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Ej.: María"
+                        maxlength="60"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit">Añadir</button>
+                </div>
+            </form>
+
+            <div id="participantes" class="participantes"></div>
+
+            <p class="nota">
+                Añade a todas las personas del viaje, aunque no hayan
+                pagado ningún gasto. Todos los gastos se reparten
+                a partes iguales entre los participantes actuales.
+            </p>
+        </section>
+
+        <section class="tarjeta">
+            <h2>💳 Añadir un gasto</h2>
+
+            <form id="formGasto">
+                <div class="campos">
+                    <div>
+                        <label for="concepto">Concepto</label>
+                        <input
+                            type="text"
+                            id="concepto"
+                            placeholder="Ej.: Cena, hotel..."
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="importe">Importe (€)</label>
+                        <input
+                            type="text"
+                            id="importe"
+                            inputmode="decimal"
+                            placeholder="0,00"
+                            maxlength="12"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="pagador">¿Quién lo pagó?</label>
+                        <select id="pagador" required></select>
+                    </div>
+                </div>
+
+                <button
+                    type="submit"
+                    id="botonGasto"
+                    class="anadir-gasto"
+                >
+                    + Añadir gasto
+                </button>
+            </form>
+        </section>
+
+        <section class="tarjeta">
+            <h2>🧾 Lista de gastos</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Concepto</th>
+                            <th scope="col">Pagado por</th>
+                            <th scope="col">Importe</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaGastos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="tarjeta">
+            <h2>⚖️ Balance de cada persona</h2>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Persona</th>
+                            <th scope="col">Ha pagado</th>
+                            <th scope="col">Le corresponde</th>
+                            <th scope="col">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaBalances"></tbody>
+                </table>
+            </div>
+
+            <p class="nota">
+                <span class="positivo">Verde: tiene que recibir.</span>
+                ·
+                <span class="negativo">Rojo: tiene que pagar.</span>
+            </p>
+        </section>
+
+        <section class="tarjeta">
+            <h2>🤝 ¿Quién debe pagar a quién?</h2>
+            <div id="liquidaciones"></div>
+            <p class="nota">
+                Transferencias sugeridas para saldar las cuentas.
+            </p>
+        </section>
+
+        <footer id="estadoGuardado" aria-live="polite">
+            🔒 Los datos se guardan en este navegador.
+        </footer>
+    </main>
+
+    <script>
+        "use strict";
+
+        const CLAVE = "gastos-viaje-v1";
+
+        const $ = id => document.getElementById(id);
+
+        const formatoMoneda = new Intl.NumberFormat("es-ES", {
+            style: "currency",
+            currency: "EUR"
+        });
+
+        let datos = {
+            personas: [],
+            gastos: []
+        };
+
+        // Los importes se almacenan en céntimos para evitar
+        // errores de precisión con números decimales.
+
+        function euros(centimos) {
+            return formatoMoneda.format(centimos / 100);
+        }
+
+        function generarId() {
+            if (globalThis.crypto?.randomUUID) {
+                return crypto.randomUUID();
+            }
+
+            return Date.now().toString(36) +
+                Math.random().toString(36).slice(2);
+        }
+
+        function mostrarAviso(mensaje) {
+            $("aviso").textContent = mensaje;
+            $("aviso").hidden = false;
+        }
+
+        function ocultarAviso() {
+            $("aviso").hidden = true;
+        }
+
+        function cargarDatos() {
+            try {
+                const guardados = localStorage.getItem(CLAVE);
+
+                if (!guardados) return;
+
+                const contenido = JSON.parse(guardados);
+
+                if (
+                    !Array.isArray(contenido.personas) ||
+                    !Array.isArray(contenido.gastos)
+                ) {
+                    throw new Error("Formato incorrecto");
+                }
+
+                const ids = new Set();
+
+                for (const persona of contenido.personas) {
+                    if (
+                        typeof persona.id !== "string" ||
+                        typeof persona.nombre !== "string" ||
+                        !persona.nombre.trim() ||
+                        ids.has(persona.id)
+                    ) {
+                        throw new Error("Participante incorrecto");
+                    }
+
+                    ids.add(persona.id);
+                }
+
+                const idsGastos = new Set();
+                let total = 0;
+
+                for (const gasto of contenido.gastos) {
+                    if (
+                        typeof gasto.id !== "string" ||
+                        idsGastos.has(gasto.id) ||
+                        typeof gasto.concepto !== "string" ||
+                        !Number.isSafeInteger(gasto.importe) ||
+                        gasto.importe <= 0 ||
+                        !ids.has(gasto.pagador)
+                    ) {
+                        throw new Error("Gasto incorrecto");
+                    }
+
+                    idsGastos.add(gasto.id);
+                    total += gasto.importe;
+
+                    if (!Number.isSafeInteger(total)) {
+                        throw new Error("Importe excesivo");
+                    }
+                }
+
+                datos = contenido;
+
+            } catch (error) {
+                mostrarAviso(
+                    "No se han podido recuperar los datos guardados."
+                );
+
+                $("estadoGuardado").textContent =
+                    "⚠️ No se ha podido acceder a los datos anteriores.";
+            }
+        }
+
+        function guardarDatos() {
+            try {
+                localStorage.setItem(CLAVE, JSON.stringify(datos));
+
+                $("estadoGuardado").textContent =
+                    "✓ Todos los cambios están guardados en este navegador.";
+
+            } catch (error) {
+                mostrarAviso(
+                    "No se han podido guardar los cambios. " +
+                    "Podrían perderse al cerrar o recargar la página."
+                );
+
+                $("estadoGuardado").textContent =
+                    "⚠️ Cambios sin guardar.";
+            }
+        }
+
+        function actualizar() {
+            ocultarAviso();
+            guardarDatos();
+            renderizar();
+        }
+
+        function obtenerTotal() {
+            return datos.gastos.reduce(
+                (total, gasto) => total + gasto.importe,
+                0
+            );
+        }
+
+        function nombrePersona(id) {
+            return datos.personas.find(
+                persona => persona.id === id
+            )?.nombre || "Desconocido";
+        }
+
+        function crearElemento(etiqueta, texto, clase) {
+            const elemento = document.createElement(etiqueta);
+
+            if (texto !== undefined) {
+                elemento.textContent = texto;
+            }
+
+            if (clase) {
+                elemento.className = clase;
+            }
+
+            return elemento;
+        }
+
+        function filaVacia(contenedor, mensaje, columnas) {
+            const fila = document.createElement("tr");
+            const celda = crearElemento("td", mensaje, "vacio");
+
+            celda.colSpan = columnas;
+            fila.appendChild(celda);
+            contenedor.appendChild(fila);
+        }
+
+        // Añadir participantes.
+
+        $("formPersona").addEventListener("submit", evento => {
+            evento.preventDefault();
+
+            const nombre = $("nombre").value.trim();
+
+            if (!nombre) {
+                mostrarAviso("Introduce un nombre válido.");
+                return;
+            }
+
+            const existe = datos.personas.some(persona =>
+                persona.nombre.toLocaleLowerCase("es-ES") ===
+                nombre.toLocaleLowerCase("es-ES")
+            );
+
+            if (existe) {
+                mostrarAviso("Ya existe un participante con ese nombre.");
+                return;
+            }
+
+            if (
+                datos.gastos.length > 0 &&
+                !confirm(
+                    "Al añadir a esta persona se volverán a repartir " +
+                    "todos los gastos existentes. ¿Continuar?"
+                )
+            ) {
+                return;
+            }
+
+            datos.personas.push({
+                id: generarId(),
+                nombre
+            });
+
+            $("formPersona").reset();
+            actualizar();
+            $("nombre").focus();
+        });
+
+        function borrarPersona(id) {
+            const tieneGastos = datos.gastos.some(
+                gasto => gasto.pagador === id
+            );
+
+            if (tieneGastos) {
+                mostrarAviso(
+                    "No puedes eliminar a esta persona mientras " +
+                    "tenga gastos registrados a su nombre."
+                );
+                return;
+            }
+
+            const mensaje = datos.gastos.length
+                ? "¿Eliminar a " + nombrePersona(id) +
+                  " y volver a repartir todos los gastos?"
+                : "¿Eliminar a " + nombrePersona(id) + "?";
+
+            if (!confirm(mensaje)) return;
+
+            datos.personas = datos.personas.filter(
+                persona => persona.id !== id
+            );
+
+            actualizar();
+        }
+
+        // Añadir gastos.
+
+        $("formGasto").addEventListener("submit", evento => {
+            evento.preventDefault();
+
+            const concepto = $("concepto").value.trim();
+            const textoImporte = $("importe").value.trim();
+            const pagador = $("pagador").value;
+
+            if (!concepto) {
+                mostrarAviso("Introduce el concepto del gasto.");
+                return;
+            }
+
+            if (!/^\d+([,.]\d{1,2})?$/.test(textoImporte)) {
+                mostrarAviso(
+                    "Introduce un importe válido con un máximo " +
+                    "de dos decimales. Por ejemplo: 25,50."
+                );
+                return;
+            }
+
+            const partes = textoImporte.replace(",", ".").split(".");
+            const importe = Number(partes[0]) * 100 +
+                Number((partes[1] || "").padEnd(2, "0"));
+
+            if (
+                !Number.isSafeInteger(importe) ||
+                importe <= 0 ||
+                !Number.isSafeInteger(obtenerTotal() + importe)
+            ) {
+                mostrarAviso("Introduce un importe positivo y válido.");
+                return;
+            }
+
+            if (!datos.personas.some(persona => persona.id === pagador)) {
+                mostrarAviso("Selecciona quién ha pagado el gasto.");
+                return;
+            }
+
+            datos.gastos.push({
+                id: generarId(),
+                concepto,
+                importe,
+                pagador
+            });
+
+            $("concepto").value = "";
+            $("importe").value = "";
+
+            actualizar();
+            $("concepto").focus();
+        });
+
+        function borrarGasto(id) {
+            if (!confirm("¿Quieres eliminar este gasto?")) return;
+
+            datos.gastos = datos.gastos.filter(
+                gasto => gasto.id !== id
+            );
+
+            actualizar();
+        }
+
+        // Calcular el balance de cada participante.
+        // Los céntimos sobrantes se asignan por orden de incorporación
+        // para que la suma de todos los balances sea exactamente cero.
+
+        function calcularBalances() {
+            const total = obtenerTotal();
+            const cantidad = datos.personas.length;
+
+            if (!cantidad) return [];
+
+            const parte = Math.floor(total / cantidad);
+            const resto = total % cantidad;
+
+            const pagos = new Map(
+                datos.personas.map(persona => [persona.id, 0])
+            );
+
+            datos.gastos.forEach(gasto => {
+                pagos.set(
+                    gasto.pagador,
+                    (pagos.get(gasto.pagador) || 0) + gasto.importe
+                );
+            });
+
+            return datos.personas.map((persona, indice) => {
+                const pagado = pagos.get(persona.id);
+                const corresponde = parte + (indice < resto ? 1 : 0);
+
+                return {
+                    id: persona.id,
+                    nombre: persona.nombre,
+                    pagado,
+                    corresponde,
+                    balance: pagado - corresponde
+                };
+            });
+        }
+
+        // Calcular transferencias para saldar las deudas.
+
+        function calcularLiquidaciones(balances) {
+            const deudores = balances
+                .filter(persona => persona.balance < 0)
+                .map(persona => ({
+                    nombre: persona.nombre,
+                    pendiente: -persona.balance
+                }))
+                .sort((a, b) => b.pendiente - a.pendiente);
+
+            const acreedores = balances
+                .filter(persona => persona.balance > 0)
+                .map(persona => ({
+                    nombre: persona.nombre,
+                    pendiente: persona.balance
+                }))
+                .sort((a, b) => b.pendiente - a.pendiente);
+
+            const transferencias = [];
+
+            let i = 0;
+            let j = 0;
+
+            while (i < deudores.length && j < acreedores.length) {
+                const importe = Math.min(
+                    deudores[i].pendiente,
+                    acreedores[j].pendiente
+                );
+
+                transferencias.push({
+                    origen: deudores[i].nombre,
+                    destino: acreedores[j].nombre,
+                    importe
+                });
+
+                deudores[i].pendiente -= importe;
+                acreedores[j].pendiente -= importe;
+
+                if (deudores[i].pendiente === 0) i++;
+                if (acreedores[j].pendiente === 0) j++;
+            }
+
+            return transferencias;
+        }
+
+        // Mostrar participantes y selector de pagadores.
+
+        function renderizarPersonas() {
+            const contenedor = $("participantes");
+            const selector = $("pagador");
+            const seleccionAnterior = selector.value;
+
+            contenedor.replaceChildren();
+            selector.replaceChildren();
+
+            const opcionInicial = crearElemento(
+                "option",
+                datos.personas.length
+                    ? "Selecciona una persona"
+                    : "Añade participantes primero"
+            );
+
+            opcionInicial.value = "";
+            opcionInicial.disabled = true;
+            opcionInicial.selected = true;
+
+            selector.appendChild(opcionInicial);
+
+            datos.personas.forEach(persona => {
+                const etiqueta = crearElemento(
+                    "div",
+                    undefined,
+                    "persona"
+                );
+
+                const nombre = crearElemento("span", persona.nombre);
+                const boton = crearElemento("button", "×");
+
+                boton.type = "button";
+                boton.setAttribute(
+                    "aria-label",
+                    "Eliminar a " + persona.nombre
+                );
+
+                boton.addEventListener("click", () => {
+                    borrarPersona(persona.id);
+                });
+
+                etiqueta.append(nombre, boton);
+                contenedor.appendChild(etiqueta);
+
+                const opcion = crearElemento("option", persona.nombre);
+                opcion.value = persona.id;
+                selector.appendChild(opcion);
+            });
+
+            if (datos.personas.some(p => p.id === seleccionAnterior)) {
+                selector.value = seleccionAnterior;
+            } else if (datos.personas.length === 1) {
+                selector.value = datos.personas[0].id;
+            }
+
+            selector.disabled = datos.personas.length === 0;
+            $("botonGasto").disabled = datos.personas.length === 0;
+
+            if (!datos.personas.length) {
+                contenedor.appendChild(
+                    crearElemento(
+                        "span",
+                        "Todavía no hay participantes.",
+                        "neutro"
+                    )
+                );
+            }
+        }
+
+        // Mostrar la lista de gastos.
+
+        function renderizarGastos() {
+            const contenedor = $("listaGastos");
+            contenedor.replaceChildren();
+
+            if (!datos.gastos.length) {
+                filaVacia(
+                    contenedor,
+                    "Todavía no hay gastos registrados.",
+                    4
+                );
+                return;
+            }
+
+            [...datos.gastos].reverse().forEach(gasto => {
+                const fila = document.createElement("tr");
+
+                const concepto = crearElemento("td", gasto.concepto);
+                const pagador = crearElemento(
+                    "td",
+                    nombrePersona(gasto.pagador)
+                );
+
+                const importe = crearElemento(
+                    "td",
+                    euros(gasto.importe),
+                    "importe"
+                );
+
+                const acciones = document.createElement("td");
+                const boton = crearElemento("button", "Borrar", "borrar");
+
+                boton.type = "button";
+                boton.setAttribute(
+                    "aria-label",
+                    "Borrar gasto: " + gasto.concepto
+                );
+
+                boton.addEventListener("click", () => {
+                    borrarGasto(gasto.id);
+                });
+
+                acciones.appendChild(boton);
+                fila.append(concepto, pagador, importe, acciones);
+                contenedor.appendChild(fila);
+            });
+        }
+
+        // Mostrar balances individuales.
+
+        function renderizarBalances(balances) {
+            const contenedor = $("listaBalances");
+            contenedor.replaceChildren();
+
+            if (!balances.length) {
+                filaVacia(
+                    contenedor,
+                    "Añade participantes para calcular los balances.",
+                    4
+                );
+                return;
+            }
+
+            balances.forEach(persona => {
+                const fila = document.createElement("tr");
+
+                let texto;
+                let clase;
+
+                if (persona.balance > 0) {
+                    texto = "Recibe " + euros(persona.balance);
+                    clase = "positivo";
+                } else if (persona.balance < 0) {
+                    texto = "Debe " + euros(-persona.balance);
+                    clase = "negativo";
+                } else {
+                    texto = "Saldado";
+                    clase = "neutro";
+                }
+
+                fila.append(
+                    crearElemento("td", persona.nombre),
+                    crearElemento("td", euros(persona.pagado)),
+                    crearElemento("td", euros(persona.corresponde)),
+                    crearElemento("td", texto, clase)
+                );
+
+                contenedor.appendChild(fila);
+            });
+        }
+
+        // Mostrar las transferencias recomendadas.
+
+        function renderizarLiquidaciones(balances) {
+            const contenedor = $("liquidaciones");
+            contenedor.replaceChildren();
+
+            if (!datos.gastos.length) {
+                contenedor.appendChild(
+                    crearElemento(
+                        "div",
+                        "Añade algún gasto para calcular las deudas.",
+                        "vacio"
+                    )
+                );
+                return;
+            }
+
+            const transferencias = calcularLiquidaciones(balances);
+
+            if (!transferencias.length) {
+                contenedor.appendChild(
+                    crearElemento(
+                        "div",
+                        "✓ ¡Todas las cuentas están saldadas!",
+                        "positivo"
+                    )
+                );
+                return;
+            }
+
+            transferencias.forEach(transferencia => {
+                const fila = crearElemento(
+                    "div",
+                    undefined,
+                    "transferencia"
+                );
+
+                fila.append(
+                    crearElemento("strong", transferencia.origen),
+                    document.createTextNode(" debe pagar "),
+                    crearElemento(
+                        "strong",
+                        euros(transferencia.importe),
+                        "positivo"
+                    ),
+                    document.createTextNode(" a "),
+                    crearElemento("strong", transferencia.destino)
+                );
+
+                contenedor.appendChild(fila);
+            });
+        }
+
+        // Actualizar toda la interfaz.
+
+        function renderizar() {
+            const total = obtenerTotal();
+            const cantidad = datos.personas.length;
+
+            $("total").textContent = euros(total);
+            $("numeroPersonas").textContent = cantidad;
+
+            $("porPersona").textContent = euros(
+                cantidad ? Math.round(total / cantidad) : 0
+            );
+
+            renderizarPersonas();
+            renderizarGastos();
+
+            const balances = calcularBalances();
+
+            renderizarBalances(balances);
+            renderizarLiquidaciones(balances);
+        }
+
+        // Recuperar los datos al abrir o recargar la página.
+
+        cargarDatos();
+        renderizar();
+    </script>
+</body>
+</html>

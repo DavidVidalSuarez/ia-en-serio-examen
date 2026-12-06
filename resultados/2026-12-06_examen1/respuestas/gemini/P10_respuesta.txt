@@ -1,0 +1,29 @@
+PETICIÓN:
+Has dicho Responde SOLO con un JSON válido, sin ningún texto antes ni después y sin bloques de código. Debe te…
+
+Responde SOLO con un JSON válido, sin ningún texto antes ni después y sin bloques de código. Debe tener: "ciudades", una lista de exactamente 5 capitales de provincia españolas en orden alfabético y sin repetir; "habitantes_aprox", un objeto con esas mismas 5 ciudades como claves y un número entero aproximado de habitantes en cada una; "resumen", una frase en español de entre 20 y 30 palabras que no contenga la letra ñ; y "fecha", la fecha de hoy en formato AAAA-MM-DD.
+
+RESPUESTA:
+Gemini ha dicho
+
+{
+"ciudades": [
+"Alicante",
+"Barcelona",
+"Málaga",
+"Sevilla",
+"Valencia"
+
+],"habitantes_aprox": {
+"Alicante": 371896,
+"Barcelona": 1717247,
+"Málaga": 603514,
+"Sevilla": 700002,
+"Valencia": 849682
+
+},"resumen": "Este listado presenta cinco importantes capitales provinciales de la geografia peninsular junto con sus datos demograficos oficiales correspondientes al registro municipal vigente durante el presente curso estadistico.",
+
+"fecha": "2026-12-06"
+}   
+INE. Instituto Nacional de Estadística
++ 6

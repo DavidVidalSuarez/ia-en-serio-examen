@@ -1,0 +1,868 @@
+Crea una aplicación web de una sola página, en un único archivo HTML con el CSS y el JavaScript dentro y sin librerías externas, para apuntar los gastos compartidos de un viaje. Debe permitir añadir un gasto (concepto, importe y quién lo pagó), ver la lista, borrar un gasto, ver el total y cuánto debe o le deben a cada persona, y guardar los datos en el navegador para que no se pierdan al recargar. Todo en español de España. Dame solo el código.
+Chat temporal
+Tú dijiste:
+Crea una aplicación web de una sola página, en un único archivo HTML con el CSS y el JavaScript dentro y sin librerías externas, para apuntar los gastos compartidos de un viaje. Debe permitir añadir un gasto (concepto, importe y quién lo pagó), ver la lista, borrar un gasto, ver el total y cuánto debe o le deben a cada persona, y guardar los datos en el navegador para que no se pierdan al recargar. Todo en español de España. Dame solo el código.
+ChatGPT dijo:
+HTML
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b4d">
+  <title>Gastos compartidos | Viaje</title>
+  <style>
+    :root {
+      --fondo: #f4f6fa;
+      --blanco: #ffffff;
+      --texto: #172b4d;
+      --secundario: #778398;
+      --primario: #4263eb;
+      --primario-hover: #3451ca;
+      --verde: #15966a;
+      --rojo: #d94b55;
+      --borde: #e6eaf0;
+      --sombra: 0 5px 20px rgba(24, 39, 75, .06);
+      --radio: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+    }
+
+    button, input, select { font: inherit; }
+
+    .contenedor {
+      max-width: 1050px;
+      padding: 32px 20px 60px;
+      margin: auto;
+    }
+
+    header { margin-bottom: 28px; }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--primario);
+      color: white;
+      font-size: 23px;
+    }
+
+    h1 { font-size: 25px; margin: 0; letter-spacing: -.7px; }
+    header p { color: var(--secundario); margin: 5px 0 0; }
+
+    .resumen {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 22px;
+      box-shadow: var(--sombra);
+      min-width: 0;
+    }
+
+    .resumen .tarjeta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .etiqueta {
+      font-size: 13px;
+      color: var(--secundario);
+      font-weight: 600;
+    }
+
+    .cantidad {
+      font-size: 29px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+
+    .contenido {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 0 0 20px;
+    }
+
+    .campo { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background: white;
+      color: var(--texto);
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primario);
+      box-shadow: 0 0 0 3px rgba(66, 99, 235, .12);
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      transition: background .2s, transform .15s;
+    }
+
+    button:active { transform: scale(.98); }
+
+    .boton {
+      width: 100%;
+      background: var(--primario);
+      color: white;
+      padding: 13px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .boton:hover { background: var(--primario-hover); }
+
+    .boton-secundario {
+      background: #edf1ff;
+      color: var(--primario);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .cabecera-lista {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cabecera-lista h2 { margin: 0; }
+
+    .contador {
+      color: var(--secundario);
+      font-size: 12px;
+    }
+
+    .gasto {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .gasto:last-child { border-bottom: 0; }
+
+    .gasto-info { min-width: 0; }
+
+    .gasto-concepto {
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .gasto-detalle {
+      color: var(--secundario);
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .gasto-derecha {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .gasto-importe {
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .borrar {
+      color: var(--rojo);
+      background: #fff0f1;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 17px;
+    }
+
+    .borrar:hover { background: #ffe0e2; }
+
+    .vacio {
+      text-align: center;
+      color: var(--secundario);
+      padding: 38px 10px;
+      font-size: 13px;
+    }
+
+    .vacio-icono { font-size: 35px; margin-bottom: 10px; }
+
+    .seccion-personas { margin-top: 20px; }
+
+    .persona {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .persona:last-child { border-bottom: 0; }
+
+    .persona-nombre {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: #edf1ff;
+      color: var(--primario);
+      border-radius: 50%;
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .estado {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .positivo { color: var(--verde); }
+    .negativo { color: var(--rojo); }
+    .neutral { color: var(--secundario); }
+
+    .nota {
+      background: #f5f7ff;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--secundario);
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .gestionar {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .gestionar input { min-width: 0; }
+
+    .gestionar button {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: #edf1ff;
+      color: var(--primario);
+      font-weight: 700;
+    }
+
+    .personas-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .persona-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f3f8;
+      padding: 6px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .persona-chip button {
+      background: transparent;
+      color: var(--rojo);
+      font-weight: 800;
+      padding: 0 2px;
+    }
+
+    .sin-personas {
+      color: var(--secundario);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .reparto {
+      margin-top: 20px;
+    }
+
+    .reparto-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 13px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .reparto-fila:last-child { border: 0; }
+
+    .reparto-total {
+      font-weight: 750;
+      color: var(--texto);
+    }
+
+    .acciones {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .limpiar {
+      background: transparent;
+      color: var(--rojo);
+      font-size: 12px;
+      font-weight: 650;
+      padding: 8px;
+    }
+
+    .aviso {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #172b4d;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--sombra);
+      transition: transform .3s;
+      z-index: 10;
+    }
+
+    .aviso.visible { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 750px) {
+      .contenido { grid-template-columns: 1fr; }
+      .contenedor { padding: 23px 15px 45px; }
+      .tarjeta { padding: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .cantidad { font-size: 24px; }
+      .resumen { gap: 10px; }
+      .resumen .tarjeta { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header>
+      <div class="marca">
+        <div class="logo">✈</div>
+        <div>
+          <h1>Gastos del viaje</h1>
+          <p>Compartid los gastos sin perder las cuentas.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="resumen">
+      <div class="tarjeta">
+        <span class="etiqueta">Gasto total del viaje</span>
+        <div class="cantidad" id="total">0,00 €</div>
+        <span class="etiqueta" id="numeroGastos">0 gastos registrados</span>
+      </div>
+      <div class="tarjeta">
+        <span class="etiqueta">Gasto por persona</span>
+        <div class="cantidad" id="porPersona">0,00 €</div>
+        <span class="etiqueta">Reparto equitativo</span>
+      </div>
+    </section>
+
+    <section class="contenido">
+      <div>
+        <div class="tarjeta">
+          <h2>➕ Añadir un gasto</h2>
+          <form id="formulario">
+            <div class="campo">
+              <label for="concepto">Concepto</label>
+              <input id="concepto" type="text" placeholder="Ej. Cena, gasolina, hotel..." maxlength="100" required>
+            </div>
+
+            <div class="campo">
+              <label for="importe">Importe (€)</label>
+              <input id="importe" type="number" placeholder="0,00" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="campo">
+              <label for="pagador">¿Quién lo ha pagado?</label>
+              <select id="pagador" required></select>
+            </div>
+
+            <button type="submit" class="boton">Añadir gasto</button>
+          </form>
+        </div>
+
+        <div class="tarjeta seccion-personas">
+          <h2>👥 Participantes</h2>
+          <div class="gestionar">
+            <input id="nuevoNombre" type="text" placeholder="Nombre de la persona" maxlength="35">
+            <button id="anadirPersona" type="button">Añadir</button>
+          </div>
+          <div class="personas-lista" id="listaPersonas"></div>
+          <div class="nota">
+            Todos los participantes comparten los gastos a partes iguales. Puedes añadir o quitar personas mientras no tengan gastos asociados.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tarjeta">
+          <div class="cabecera-lista">
+            <h2>📋 Lista de gastos</h2>
+            <span class="contador" id="contador">0 registros</span>
+          </div>
+          <div id="listaGastos">
+            <div class="vacio">
+              <div class="vacio-icono">🧳</div>
+              Todavía no hay gastos.<br>Añade el primero para empezar.
+            </div>
+          </div>
+        </div>
+
+        <div class="tarjeta seccion-personas">
+          <h2>⚖️ Balance de cada persona</h2>
+          <div id="balances">
+            <div class="vacio">Añade participantes y gastos para ver el balance.</div>
+          </div>
+          <div class="nota">
+            <strong>¿Cómo funciona?</strong><br>
+            Si has pagado más de lo que te corresponde, te deben dinero. Si has pagado menos, debes dinero. El saldo se calcula repartiendo el gasto total entre todos los participantes.
+          </div>
+        </div>
+
+        <div class="tarjeta reparto">
+          <h2>💸 ¿Quién debe a quién?</h2>
+          <div id="liquidaciones">
+            <div class="vacio">No hay cuentas pendientes.</div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="button" class="limpiar" id="limpiarTodo">Borrar todos los datos</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const CLAVE = "gastos_viaje_v1";
+
+      const formato = new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR"
+      });
+
+      const $ = id => document.getElementById(id);
+
+      let datos = cargarDatos();
+
+      function cargarDatos() {
+        try {
+          const guardado = localStorage.getItem(CLAVE);
+          if (guardado) {
+            const d = JSON.parse(guardado);
+            if (
+              Array.isArray(d.personas) &&
+              Array.isArray(d.gastos) &&
+              d.personas.every(p => typeof p === "string") &&
+              d.gastos.every(g =>
+                typeof g.concepto === "string" &&
+                Number.isFinite(g.importe) &&
+                typeof g.pagador === "string"
+              )
+            ) return d;
+          }
+        } catch (e) {
+          console.warn("No se pudieron recuperar los datos.", e);
+        }
+
+        return {
+          personas: ["Ana", "Carlos", "Lucía"],
+          gastos: []
+        };
+      }
+
+      function guardar() {
+        try {
+          localStorage.setItem(CLAVE, JSON.stringify(datos));
+        } catch (e) {
+          mostrarAviso("No se han podido guardar los datos.");
+        }
+      }
+
+      function euros(importe) {
+        return formato.format(importe);
+      }
+
+      function escapar(texto) {
+        return String(texto).replace(/[&<>"']/g, caracter => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[caracter]);
+      }
+
+      function mostrarAviso(mensaje) {
+        const aviso = $("aviso");
+        aviso.textContent = mensaje;
+        aviso.classList.add("visible");
+        clearTimeout(mostrarAviso.temporizador);
+        mostrarAviso.temporizador = setTimeout(() => {
+          aviso.classList.remove("visible");
+        }, 2400);
+      }
+
+      function calcular() {
+        const total = datos.gastos.reduce((suma, gasto) => suma + gasto.importe, 0);
+        const numeroPersonas = datos.personas.length;
+        const cuota = numeroPersonas ? total / numeroPersonas : 0;
+
+        const balances = {};
+        datos.personas.forEach(persona => {
+          balances[persona] = -cuota;
+        });
+
+        datos.gastos.forEach(gasto => {
+          if (Object.hasOwn(balances, gasto.pagador)) {
+            balances[gasto.pagador] += gasto.importe;
+          }
+        });
+
+        return { total, cuota, balances };
+      }
+
+      function renderizar() {
+        const { total, cuota, balances } = calcular();
+
+        $("total").textContent = euros(total);
+        $("porPersona").textContent = euros(cuota);
+        $("numeroGastos").textContent =
+          datos.gastos.length + (datos.gastos.length === 1 ? " gasto registrado" : " gastos registrados");
+
+        $("contador").textContent =
+          datos.gastos.length + (datos.gastos.length === 1 ? " registro" : " registros");
+
+        renderizarSelector();
+        renderizarPersonas();
+        renderizarGastos();
+        renderizarBalances(balances);
+        renderizarLiquidaciones(balances);
+      }
+
+      function renderizarSelector() {
+        const select = $("pagador");
+        const anterior = select.value;
+
+        select.innerHTML = datos.personas.length
+          ? datos.personas.map(p =>
+              `<option value="${escapar(p)}">${escapar(p)}</option>`
+            ).join("")
+          : `<option value="">Añade primero un participante</option>`;
+
+        if (datos.personas.includes(anterior)) select.value = anterior;
+
+        $("formulario").querySelector("button").disabled = datos.personas.length === 0;
+      }
+
+      function renderizarPersonas() {
+        $("listaPersonas").innerHTML = datos.personas.length
+          ? datos.personas.map(p => `
+              <span class="persona-chip">
+                ${escapar(p)}
+                <button type="button" data-persona="${escapar(p)}" aria-label="Eliminar ${escapar(p)}">×</button>
+              </span>
+            `).join("")
+          : '<div class="sin-personas">No hay participantes todavía.</div>';
+      }
+
+      function renderizarGastos() {
+        const lista = $("listaGastos");
+
+        if (!datos.gastos.length) {
+          lista.innerHTML = `
+            <div class="vacio">
+              <div class="vacio-icono">🧳</div>
+              Todavía no hay gastos.<br>Añade el primero para empezar.
+            </div>`;
+          return;
+        }
+
+        lista.innerHTML = [...datos.gastos]
+          .sort((a, b) => b.id - a.id)
+          .map(gasto => `
+            <div class="gasto">
+              <div class="gasto-info">
+                <div class="gasto-concepto">${escapar(gasto.concepto)}</div>
+                <div class="gasto-detalle">Pagado por ${escapar(gasto.pagador)}</div>
+              </div>
+              <div class="gasto-derecha">
+                <span class="gasto-importe">${euros(gasto.importe)}</span>
+                <button class="borrar" type="button" data-id="${gasto.id}" aria-label="Borrar gasto">×</button>
+              </div>
+            </div>
+          `).join("");
+      }
+
+      function renderizarBalances(balances) {
+        const contenedor = $("balances");
+
+        if (!datos.personas.length) {
+          contenedor.innerHTML = '<div class="vacio">Añade participantes para calcular los balances.</div>';
+          return;
+        }
+
+        contenedor.innerHTML = datos.personas.map(persona => {
+          const saldo = balances[persona];
+          let texto;
+          let clase;
+
+          if (saldo > 0.005) {
+            texto = `Le deben ${euros(saldo)}`;
+            clase = "positivo";
+          } else if (saldo < -0.005) {
+            texto = `Debe ${euros(Math.abs(saldo))}`;
+            clase = "negativo";
+          } else {
+            texto = "Está en paz";
+            clase = "neutral";
+          }
+
+          return `
+            <div class="persona">
+              <div class="persona-nombre">
+                <div class="avatar">${escapar(persona.charAt(0).toUpperCase())}</div>
+                ${escapar(persona)}
+              </div>
+              <div class="estado ${clase}">${texto}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderizarLiquidaciones(balances) {
+        const contenedor = $("liquidaciones");
+
+        const deudores = [];
+        const acreedores = [];
+
+        datos.personas.forEach(persona => {
+          const saldo = balances[persona] || 0;
+
+          if (saldo < -0.005) {
+            deudores.push({ persona, cantidad: -saldo });
+          } else if (saldo > 0.005) {
+            acreedores.push({ persona, cantidad: saldo });
+          }
+        });
+
+        if (!deudores.length || !acreedores.length) {
+          contenedor.innerHTML = '<div class="vacio">No hay cuentas pendientes.</div>';
+          return;
+        }
+
+        const movimientos = [];
+        let i = 0;
+        let j = 0;
+
+        while (i < deudores.length && j < acreedores.length) {
+          const cantidad = Math.min(
+            deudores[i].cantidad,
+            acreedores[j].cantidad
+          );
+
+          const redondeada = Math.round(cantidad * 100) / 100;
+
+          if (redondeada > 0) {
+            movimientos.push({
+              deudor: deudores[i].persona,
+              acreedor: acreedores[j].persona,
+              cantidad: redondeada
+            });
+          }
+
+          deudores[i].cantidad -= cantidad;
+          acreedores[j].cantidad -= cantidad;
+
+          if (deudores[i].cantidad < 0.005) i++;
+          if (acreedores[j].cantidad < 0.005) j++;
+        }
+
+        contenedor.innerHTML = movimientos.length
+          ? movimientos.map(m => `
+              <div class="reparto-fila">
+                <span><strong>${escapar(m.deudor)}</strong> paga a <strong>${escapar(m.acreedor)}</strong></span>
+                <strong class="reparto-total">${euros(m.cantidad)}</strong>
+              </div>
+            `).join("")
+          : '<div class="vacio">No hay cuentas pendientes.</div>';
+      }
+
+      $("formulario").addEventListener("submit", evento => {
+        evento.preventDefault();
+
+        const concepto = $("concepto").value.trim();
+        const importe = Math.round(Number($("importe").value) * 100) / 100;
+        const pagador = $("pagador").value;
+
+        if (!concepto || !Number.isFinite(importe) || importe <= 0 || !datos.personas.includes(pagador)) {
+          mostrarAviso("Comprueba los datos del gasto.");
+          return;
+        }
+
+        datos.gastos.push({
+          id: Date.now() + Math.random(),
+          concepto,
+          importe,
+          pagador
+        });
+
+        guardar();
+        renderizar();
+        $("formulario").reset();
+        mostrarAviso("Gasto añadido correctamente.");
+      });
+
+      $("listaGastos").addEventListener("click", evento => {
+        const boton = evento.target.closest("[data-id]");
+        if (!boton) return;
+
+        const id = Number(boton.dataset.id);
+        datos.gastos = datos.gastos.filter(g => g.id !== id);
+
+        guardar();
+        renderizar();
+        mostrarAviso("Gasto eliminado.");
+      });
+
+      $("anadirPersona").addEventListener("click", () => {
+        const input = $("nuevoNombre");
+        const nombre = input.value.trim();
+
+        if (!nombre) {
+          mostrarAviso("Escribe un nombre.");
+          input.focus();
+          return;
+        }
+
+        if (datos.personas.some(p => p.toLowerCase() === nombre.toLowerCase())) {
+          mostrarAviso("Esta persona ya está en la lista.");
+          return;
+        }
+
+        datos.personas.push(nombre);
+        guardar();
+        renderizar();
+        input.value = "";
+        mostrarAviso("Participante añadido.");
+      });
+
+      $("nuevoNombre").addEventListener("keydown", evento => {
+        if (evento.key === "Enter") {
+          evento.preventDefault();
+          $("anadirPersona").click();
+        }
+      });
+
+      $("listaPersonas").addEventListener("click", evento => {
+        const boton = evento.target.closest("[data-persona]");
+        if (!boton) return;
+
+        const persona = boton.dataset.persona;
+
+        if (datos.gastos.some(g => g.pagador === persona)) {
+          mostrarAviso("No puedes eliminar a alguien que ha pagado gastos.");
+          return;
+        }
+
+        if (datos.personas.length <= 1) {
+          mostrarAviso("Debe quedar al menos un participante.");
+          return;
+        }
+
+        datos.personas = datos.personas.filter(p => p !== persona);
+        guardar();
+        renderizar();
+        mostrarAviso("Participante eliminado.");
+      });
+
+      $("limpiarTodo").addEventListener("click", () => {
+        if (!confirm("¿Seguro que quieres borrar todos los gastos y participantes? Esta acción no se puede deshacer.")) {
+          return;
+        }
+
+        datos = { personas: [], gastos: [] };
+        guardar();
+        renderizar();
+        mostrarAviso("Todos los datos han sido borrados.");
+      });
+
+      renderizar();
+    })();
+  </script>
+</body>
+</html>

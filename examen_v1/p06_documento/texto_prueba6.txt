@@ -1,0 +1,11 @@
+Te adjunto el Reglamento (UE) 2024/1689 de inteligencia artificial. Responde a estas diez preguntas usando solo el documento y cita el artículo en el que se basa cada respuesta.
+1. ¿Qué multa máxima prevé el Reglamento por no respetar la prohibición de las prácticas de IA del artículo 5?
+2. ¿Qué multa máxima prevé por presentar información inexacta, incompleta o engañosa a organismos notificados o a las autoridades nacionales competentes en respuesta a una solicitud?
+3. ¿A partir de qué fecha es aplicable el Reglamento con carácter general?
+4. ¿A partir de qué fecha son aplicables los capítulos I y II?
+5. ¿A partir de qué cantidad de cálculo utilizada para el entrenamiento se presume que un modelo de IA de uso general tiene capacidades de gran impacto?
+6. ¿Durante cuántos años debe el proveedor mantener a disposición de las autoridades la documentación técnica de un sistema de IA de alto riesgo?
+7. ¿Cuál es el plazo máximo para notificar un incidente grave desde que el proveedor o el responsable del despliegue tienen conocimiento de él?
+8. ¿Cuántos representantes por Estado miembro tiene el Consejo Europeo de Inteligencia Artificial?
+9. ¿Antes de qué fecha debe estar operativo en cada Estado miembro al menos un espacio controlado de pruebas para la IA a escala nacional?
+10. ¿Qué nombre da el Reglamento a un contenido de imagen, audio o vídeo generado o manipulado por una IA que se asemeja a personas, objetos, lugares u otras entidades o sucesos reales y que puede inducir a pensar erróneamente que es auténtico o verídico?

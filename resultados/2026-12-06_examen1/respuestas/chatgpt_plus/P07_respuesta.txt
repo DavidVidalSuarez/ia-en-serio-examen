@@ -1,0 +1,363 @@
+Te adjunto un CSV con las ventas mensuales de cuatro tiendas. Responde: 1) ventas totales de 2025; 2) crecimiento total de 2025 frente a 2024, en porcentaje con un decimal; 3) mes de 2025 con más ventas sumando las cuatro tiendas; 4) tienda que más crece de 2024 a 2025; 5) media mensual de Bilbao en 2025, con dos decimales.
+Chat temporal
+Tú dijiste:
+Ventas
+	
+anio
+	
+mes
+	
+tienda
+	
+ventas_eur
+
+1	
+2024
+	
+1
+	
+Madrid
+	
+4921
+
+2	
+2024
+	
+1
+	
+Valencia
+	
+3827
+
+3	
+2024
+	
+1
+	
+Sevilla
+	
+3514
+
+4	
+2024
+	
+1
+	
+Bilbao
+	
+2924
+
+5	
+2024
+	
+2
+	
+Madrid
+	
+5462
+
+6	
+2024
+	
+2
+	
+Valencia
+	
+3605
+
+7	
+2024
+	
+2
+	
+Sevilla
+	
+3228
+
+8	
+2024
+	
+2
+	
+Bilbao
+	
+3015
+
+9	
+2024
+	
+3
+	
+Madrid
+	
+5436
+
+10	
+2024
+	
+3
+	
+Valencia
+	
+4069
+
+11	
+2024
+	
+3
+	
+Sevilla
+	
+3430
+
+12	
+2024
+	
+3
+	
+Bilbao
+	
+2986
+
+13	
+2024
+	
+4
+	
+Madrid
+	
+5360
+
+14	
+2024
+	
+4
+	
+Valencia
+	
+4248
+
+15	
+2024
+	
+4
+	
+Sevilla
+	
+3795
+
+16	
+2024
+	
+4
+	
+Bilbao
+	
+3186
+
+17	
+2024
+	
+5
+	
+Madrid
+	
+5302
+
+18	
+2024
+	
+5
+	
+Valencia
+	
+4269
+
+
+Te adjunto un CSV con las ventas mensuales de cuatro tiendas. Responde: 1) ventas totales de 2025; 2) crecimiento total de 2025 frente a 2024, en porcentaje con un decimal; 3) mes de 2025 con más ventas sumando las cuatro tiendas; 4) tienda que más crece de 2024 a 2025; 5) media mensual de Bilbao en 2025, con dos decimales.
+Ha pensado durante 9s
+Analizado
+Analizado
+ChatGPT dijo:
+
+Según los datos del archivo ventas.csv, los resultados son:
+
+Nº
+
+	
+
+Indicador
+
+	
+
+Resultado
+
+
+
+
+1
+
+	
+
+Ventas totales de 2025
+
+	
+
+205.264 €
+
+
+
+
+2
+
+	
+
+Crecimiento total de 2025 frente a 2024
+
+	
+
++6,2 %
+
+
+
+
+3
+
+	
+
+Mes de 2025 con más ventas
+
+	
+
+Julio (20.964 €)
+
+
+
+
+4
+
+	
+
+Tienda con mayor crecimiento porcentual
+
+	
+
+Sevilla (+8,0 %)
+
+
+
+
+5
+
+	
+
+Media mensual de Bilbao en 2025
+
+	
+
+3.167,58 €
+
+Aclaración sobre el punto 4: he interpretado el crecimiento en términos porcentuales. Si se mide en euros, la tienda que más crece es Valencia, con un incremento de 3.750 €.
+
+Para verificar los resultados, este es el desglose de ventas anuales:
+
+Tienda
+
+	
+
+Ventas 2024
+
+	
+
+Ventas 2025
+
+	
+
+Crecimiento
+
+
+
+
+Madrid
+
+	
+
+66.129 €
+
+	
+
+68.903 €
+
+	
+
++4,2 %
+
+
+
+
+Valencia
+
+	
+
+48.387 €
+
+	
+
+52.137 €
+
+	
+
++7,8 %
+
+
+
+
+Sevilla
+
+	
+
+42.779 €
+
+	
+
+46.213 €
+
+	
+
++8,0 %
+
+
+
+
+Bilbao
+
+	
+
+35.980 €
+
+	
+
+38.011 €
+
+	
+
++5,6 %
+
+
+
+
+Total
+
+	
+
+193.275 €
+
+	
+
+205.264 €
+
+	
+
++6,2 %
+
+Todos los cálculos se han realizado utilizando exclusivamente los datos del CSV adjunto.
